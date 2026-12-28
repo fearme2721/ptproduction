@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawan portfolio</title>
+<meta name="description" content="Pawan, video editor and designer. Selected work, services and contact details.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. FIRST SCREEN: the scene, your name, and the timeline that controls it -->
+<header class="hero">
+  <div class="scene">
+    <canvas id="scene" role="img" aria-label="Illustration of a white house on a cliff above the sea. The time of day follows the timeline below."></canvas>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="intro">
+      <h1>Pawan</h1>
+      <p>Video editor and designer. I cut property films and music videos, and design the graphics that go with them.</p>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="controls">
+      <button id="play" type="button" aria-label="Play">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="play-icon" d="M7 4l13 8-13 8z"/></svg>
+      </button>
+      <span id="timecode">00:00:00</span>
+      <span class="hint">Drag to change the light</span>
+    </div>
+    <div class="strip">
+      <canvas id="film" aria-hidden="true"></canvas>
+      <input id="scrub" type="range" min="0" max="1000" value="660" aria-label="Time of day">
+    </div>
+    <div class="marks" aria-hidden="true"><span>First light</span><span>Midday</span><span>Golden hour</span><span>Night</span></div>
+  </div>
+</header>
+
+<main>
+  <!-- 2. WORK: the projects are listed at the top of script.js -->
+  <section id="work" class="band">
+    <div class="head">
+      <h2>Selected work</h2>
+      <p>Move across a picture to scrub through it. These four are sample projects.</p>
+    </div>
+    <div class="projects" id="projects"></div>
+  </section>
+
+  <!-- 3. SERVICES: drawn like the tracks in an editing program -->
+  <section id="services" class="band">
+    <div class="head">
+      <h2>What goes into a finished video</h2>
+      <p>Hire me for the whole timeline or a single track.</p>
+    </div>
+    <ul class="tracks">
+      <li style="--from:0%;--to:100%"><h3>Editing</h3><p><span>Choosing the shots, the order and the pace</span></p></li>
+      <li style="--from:14%;--to:92%"><h3>Color</h3><p><span>Matching every shot and setting the mood</span></p></li>
+      <li style="--from:4%;--to:70%"><h3>Titles</h3><p><span>Names, captions and moving graphics</span></p></li>
+      <li style="--from:30%;--to:100%"><h3>Thumbnails and decks</h3><p><span>The still images that get it seen</span></p></li>
+    </ul>
+  </section>
+
+  <!-- 4. ABOUT -->
+  <section id="about" class="band">
+    <h2>I like the moment when separate shots start to feel like one place.</h2>
+    <div>
+      <p>I’m Pawan. I edit video, and I design the thumbnails, titles and presentations around it, so everything looks like it came from the same hand.</p>
+      <p>I’m also learning to design websites. This is my first one, and the scene at the top is drawn entirely in code.</p>
+    </div>
+  </section>
+</main>
+
+<!-- 5. CONTACT -->
+<footer id="contact" class="band">
+  <h2>Have footage that needs a home?</h2>
+  <p>Tell me what you filmed, where it will be shown and when you need it.</p>
+  <div class="mail">
+    <a id="email" href="mailto:hello@example.com">hello@example.com</a>
+    <button id="copy" type="button">Copy address</button>
+  </div>
+  <p class="end"><span>Pawan</span><a href="#">Back to top</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* COLORS: change these and the whole site follows */
+:root {
+  color-scheme: light;
+  --deep: #05343c;    /* deep sea: timeline, footer, text */
+  --pink: #e3186c;    /* bougainvillea: the accent */
+  --sea: #bfeae6;     /* shallow water: services band */
+  --white: #ffffff;
+  --title: "Dela Gothic One", "Arial Black", sans-serif;
+  --text: Figtree, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--white); color: var(--deep); font: 17px/1.55 var(--text); overflow-x: clip; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--title); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4.6vw, 52px); }
+a { color: inherit; }
+button { font: 700 16px var(--text); cursor: pointer; border: 0; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+canvas { display: block; width: 100%; height: 100%; }
+.band { padding: clamp(56px, 8vw, 112px) max(5vw, 18px, calc((100vw - 1240px) / 2)); }
+
+/* First screen */
+.hero { height: 100vh; height: 100svh; min-height: 600px; max-height: 1000px; display: flex; flex-direction: column; background: var(--deep); color: var(--white); }
+.scene { position: relative; flex: 1; overflow: hidden; }
+.scene canvas { position: absolute; inset: 0; }
+nav { position: relative; display: flex; justify-content: flex-end; gap: clamp(4px, 2vw, 20px); padding: 12px max(4vw, 10px); }
+nav a { padding: 10px; min-height: 44px; font-weight: 700; text-decoration: none; }
+nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
+.intro { position: relative; padding: clamp(0px, 5vh, 60px) max(5vw, 18px, calc((100vw - 1240px) / 2)) 0; }
+h1 { font-size: clamp(64px, 14vw, 190px); line-height: .95; margin-left: -.04em; }
+.intro p { max-width: 25em; margin-top: 16px; font-size: clamp(17px, 1.6vw, 21px); font-weight: 700; line-height: 1.4; }
+
+/* Timeline */
+.timeline { padding: 12px max(5vw, 18px, calc((100vw - 1240px) / 2)) 16px; }
+.controls { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+#play { width: 44px; height: 44px; border-radius: 50%; background: var(--pink); display: grid; place-items: center; }
+#play:focus-visible, .strip input:focus-visible, footer :focus-visible { outline-color: var(--white); }
+#play svg { fill: var(--white); }
+#timecode { font-weight: 700; font-variant-numeric: tabular-nums; }
+.hint { margin-left: auto; font-size: 15px; text-align: right; }
+.strip { position: relative; height: 62px; }
+.strip canvas { border-radius: 6px; }
+.strip input { position: absolute; inset: -5px 0; width: 100%; height: 72px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: ew-resize; touch-action: pan-y; }
+.strip input::-webkit-slider-runnable-track { height: 72px; }
+.strip input::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 72px; border-radius: 4px; background: var(--white); border: 2px solid var(--pink); }
+.strip input::-moz-range-thumb { width: 4px; height: 68px; border-radius: 4px; background: var(--white); border: 2px solid var(--pink); }
+.marks { display: flex; justify-content: space-between; margin-top: 9px; font-size: 14px; }
+
+/* Work */
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; margin-bottom: clamp(28px, 4vw, 52px); }
+.head p { max-width: 24em; }
+.projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 28px); }
+.projects article { grid-column: span 5; }
+.projects article:nth-child(4n + 1), .projects article:nth-child(4n) { grid-column: span 7; }
+.frame { position: relative; height: clamp(230px, 32vw, 430px); overflow: hidden; border-radius: 6px; cursor: ew-resize; touch-action: pan-y; }
+.frame i { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--white); opacity: 0; pointer-events: none; }
+.frame:hover i { opacity: 1; }
+.projects h3 { margin-top: 16px; font-size: 23px; line-height: 1.25; }
+.projects article > a { display: inline-block; padding: 10px 0; font-weight: 700; color: var(--pink); }
+
+/* Services */
+#services { background: var(--sea); }
+.tracks { list-style: none; display: grid; gap: 10px; }
+.tracks li { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 20px; }
+.tracks h3 { font-size: 21px; line-height: 1.2; }
+.tracks p { background: #a3dcd7; border-radius: 6px; }
+.tracks span { display: flex; align-items: center; min-height: 72px; padding: 10px 20px; margin-left: var(--from); width: calc(var(--to) - var(--from)); border-radius: 6px; background: var(--deep); color: var(--white); font-weight: 600; }
+.tracks li:nth-child(2) span { background: var(--pink); }
+
+/* About */
+#about { background: var(--pink); color: var(--white); display: grid; grid-template-columns: 7fr 5fr; gap: 32px clamp(32px, 6vw, 90px); align-items: end; }
+#about p { font-size: 19px; }
+#about p + p { margin-top: 1em; }
+
+/* Contact */
+footer { background: var(--deep); color: var(--white); }
+footer h2 + p { margin-top: 18px; font-size: 19px; max-width: 32em; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin: clamp(32px, 5vw, 64px) 0; }
+.mail a { font: 400 clamp(23px, 4.4vw, 52px)/1.2 var(--title); text-decoration-color: var(--pink); text-decoration-thickness: 4px; text-underline-offset: 10px; }
+.mail button { padding: 14px 22px; border-radius: 6px; background: var(--white); color: var(--deep); }
+.end { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.end a { padding: 10px 0; }
+
+/* PHONES: everything below applies only to narrow screens */
+@media (max-width: 700px) {
+  nav { justify-content: space-between; }
+  .projects article:nth-child(n) { grid-column: 1 / -1; }
+  .tracks { gap: 20px; }
+  .tracks li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tracks span { padding: 10px 14px; min-height: 60px; line-height: 1.3; }
+  #about { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
