@@ -33,7 +33,7 @@ window.cinema = (T, renderer, scene, eye, places) => {
 
   // The last pass over every frame
   const Target = renderer.capabilities.isWebGL2 ? T.WebGLMultisampleRenderTarget : T.WebGLRenderTarget;
-  const full = new Target(4, 4), a = new T.WebGLRenderTarget(4, 4), b = new T.WebGLRenderTarget(4, 4);
+  const full = new Target(4, 4, { stencilBuffer: true }), a = new T.WebGLRenderTarget(4, 4), b = new T.WebGLRenderTarget(4, 4);
   const flat = new T.Scene(), front = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), sheet = new T.Mesh(new T.PlaneGeometry(2, 2)); sheet.frustumCulled = false; flat.add(sheet);
   const pass = (uniforms, fragmentShader) => new T.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: 'varying vec2 u; ' + fragmentShader });
   const bright = pass({ t: { value: full.texture }, px: { value: new T.Vector2() } }, 'uniform sampler2D t; uniform vec2 px; void main(){ vec3 c = vec3(0.); for (int x = -1; x < 2; x += 2) for (int y = -1; y < 2; y += 2) c += texture2D(t, u + px * vec2(x, y)).rgb * .25; float m = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(.62, 1., m), 1.); }');

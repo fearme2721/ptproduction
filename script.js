@@ -4,6 +4,14 @@
    To add one, save its thumbnail in the images folder and copy a line below.
    "id" is the part of the YouTube address after v= */
 const videos = {
+ 'cabo-videos': [
+  { id: 'EtSJwgdyj_Y', title: 'The Dream Home Hidden Inside a Mountain', note: 'El Pedregal', image: 'cabo-pedregal.jpg' },
+  { id: 'wADl_2Dswv4', title: 'The Home With 26-Foot Doors That Disappear', note: 'Cabo San Lucas', image: 'cabo-doors.jpg' },
+  { id: 'HreSgUPSl8s', title: 'A 4-Bedroom Penthouse With El Arco Views', note: 'Cabo San Lucas', image: 'cabo-penthouse.jpg' },
+  { id: 'mYIZ5ECewjw', title: 'A Boutique Condo With a Private Rooftop', note: 'East Cape', image: 'cabo-rooftop.jpg' },
+  { id: '35g6ZBt6qaY', title: 'A Luxury Penthouse in a Prime Location', note: 'Cabo San Lucas', image: 'cabo-terrace.jpg' },
+  { id: '5Zk26hjYGDs', title: 'What $975K Gets You on Médano Beach', note: 'Médano Beach', image: 'cabo-beach.jpg' },
+ ],
  'core-videos': [
   { id: 'RWMAWncfzYU', title: 'Detective in Movies Be Like', note: 'Short film', image: 'core-detective.jpg' },
   { id: '4SydCFVASqM', title: 'The Last Student', note: 'Short film', image: 'core-last-student.jpg' },
@@ -64,6 +72,13 @@ for (const d of $('gallery') ? designs : []) {
 }
 if ($('viewer')) $('viewer-close').addEventListener('click', () => $('viewer').close());
 if ($('viewer')) $('viewer').addEventListener('click', e => { if (e.target === $('viewer')) $('viewer').close(); });
+
+// The things a visitor ticks go into the email for them
+if ($('needs')) $('needs').addEventListener('change', () => {
+  const picked = [...document.querySelectorAll('#needs input:checked')].map(i => `- ${i.value}`);
+  const body = picked.length ? `Hi Pawan,\n\nThis is where I’m stuck:\n${picked.join('\n')}\n\nMy project is about ` : 'Hi Pawan,\n\n';
+  $('send').href = `mailto:${$('email').textContent}?subject=${encodeURIComponent('A project for PT Production')}&body=${encodeURIComponent(body)}`;
+});
 
 $('copy').addEventListener('click', async () => {
   const b = $('copy');

@@ -2,14 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>PT Production by Pawan Thapa</title>
+<title>PT Production: videos that get your work seen</title>
 <meta name="description" content="PT Production is the work of Pawan Thapa, a videographer, video editor, social media manager and digital marketer in Kathmandu, Nepal.">
+<!-- The picture and text people see when you share the link -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="PT Production: good work deserves to be seen">
+<meta property="og:description" content="Pawan Thapa makes videos and grows the channels they live on. Kathmandu, Nepal.">
+<meta property="og:url" content="https://fearme2721.github.io/ptproduction/">
+<meta property="og:image" content="https://fearme2721.github.io/ptproduction/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <!-- When you change a css or js file, raise the number after v= so browsers fetch the new one -->
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -23,28 +32,37 @@
     <nav aria-label="Main">
       <a class="name" href="#top">PT Production</a>
       <a href="#work">Projects</a>
-      <a href="work.html">All my work</a>
-      <a href="#contact">Work with me</a>
+      <a class="more" href="work.html">All my work</a>
+      <a class="hire" href="#contact">Start a project</a>
     </nav>
     <main class="words">
-      <!-- data-from and data-to say when each text shows: 0 is the start, 1 is the end of the first half, 2 is the end.
+      <!-- data-from and data-to say when each text shows: 0 is the start, 1 is where the projects begin, 2.3 is the end.
            data-at is where a link to that text lands. -->
-      <div class="low" data-from="-1" data-to="0.06"><h1>PT Production</h1><p>by Pawan Thapa, Kathmandu. I film, edit, animate, design, post, promote and act.</p></div>
-      <div class="top" data-from="0.085" data-to="0.205"><p class="big">One person, every part.</p></div>
-      <div class="top" data-from="0.205" data-to="0.262"><p class="big">I film it.</p></div>
-      <div class="top" data-from="0.38" data-to="0.53"><p class="big">I cut it.</p></div>
-      <div class="top" data-from="0.595" data-to="0.73"><p class="big">I put it in people’s hands.</p></div>
-      <div class="top" data-from="0.765" data-to="0.85"><p class="big">I grow the audience.</p><p class="small">Multiple channels to 100K subscribers, and a YouTube Play Button.</p></div>
+      <div class="low" data-from="-1" data-to="0.06"><h1>Good work deserves to be seen.</h1><p>I’m Pawan Thapa. I make videos and grow the channels they live on.</p></div>
+      <!-- Each scene starts with what a client is stuck on, then says how it gets solved -->
+      <div class="top" data-from="0.085" data-to="0.2"><p class="ask">“I’d have to hire a whole team.”</p><p class="big">One person, every part.</p></div>
+      <div class="top" data-from="0.2" data-to="0.275"><p class="ask">“I have an idea, but no footage.”</p><p class="big">I plan it and film it.</p></div>
+      <div class="top" data-from="0.375" data-to="0.53"><p class="ask">“I have hours of footage and no video.”</p><p class="big">I cut it down to the good part.</p></div>
+      <div class="top" data-from="0.59" data-to="0.735"><p class="ask">“I post, but nobody stops.”</p><p class="big">I make them look twice.</p></div>
+      <div class="top" data-from="0.76" data-to="0.855"><p class="ask">“My channel isn’t growing.”</p><p class="big">I’ve grown channels past 100K.</p><p class="small">More than one, with a YouTube Play Button to show for it.</p></div>
       <!-- The projects, in the order of STOPS in journey.js -->
-      <div class="job left" id="work" data-at="1.1" data-from="1.035" data-to="1.160"><h2>Der Ho Gayi</h2><p>Animated music video. I directed and animated it.</p><a class="watch" href="https://www.youtube.com/watch?v=I6zrKYk7mBQ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch the film</a></div>
-      <div class="job right" id="chill-vibes" data-at="1.25" data-from="1.185" data-to="1.310"><h2>Chill Vibes</h2><p>Music video by Sujan Gurung ft. Amosh Achhami. I act in it.</p><a class="watch" href="https://www.youtube.com/watch?v=VWFCWsn2Y4o"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch the video</a></div>
-      <div class="job left" id="aaron-cuha" data-at="1.4" data-from="1.335" data-to="1.460"><h2>Aaron Cuha</h2><p>YouTube channel with 127K subscribers. I edit videos and make thumbnails.</p><a class="watch" href="https://www.youtube.com/@aaroncuha"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
-      <div class="job right" id="core-5" data-at="1.55" data-from="1.485" data-to="1.610"><h2>Core-5</h2><p>Short films and comedy, made with friends on our own channel.</p><a class="watch" href="https://www.youtube.com/channel/UCilGcKY_vVOYIvkDMtr1h6A/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the films</a></div>
-      <div class="job left" id="creative-brothers" data-at="1.7" data-from="1.635" data-to="1.760"><h2>Creative Brothers</h2><p>Nepali karaoke studio. I worked there as a video editor and graphic designer.</p><a class="watch" href="https://www.youtube.com/@CreativeBrothers977"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
-      <div class="job right" id="designs" data-at="1.85" data-from="1.785" data-to="1.910"><h2>Design</h2><p>Photo art, banners, thumbnails and website covers.</p><a class="watch" href="work.html#design">See the designs</a></div>
-      <div class="job left" id="contact" data-at="2" data-from="1.945" data-to="3"><h2>Let’s work together</h2><p>I’m open to new projects with artists, brands, creators and teams. Tell me what you’re making.</p>
-        <p class="mail"><a id="email" href="mailto:thapapawan015@gmail.com">thapapawan015@gmail.com</a></p>
-        <p><button class="watch" id="copy" type="button">Copy address</button><a class="watch" href="work.html">See all my work</a></p>
+      <div class="job left" id="work" data-at="1.1" data-from="1.035" data-to="1.160"><h2>Der Ho Gayi</h2><p>A song about loss needed pictures. I directed and animated its music video.</p><a class="watch" href="https://www.youtube.com/watch?v=I6zrKYk7mBQ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch the film</a></div>
+      <div class="job right" id="chill-vibes" data-at="1.25" data-from="1.185" data-to="1.310"><h2>Chill Vibes</h2><p>Sujan Gurung’s music video needed its cast. I’m one of the actors.</p><a class="watch" href="https://www.youtube.com/watch?v=VWFCWsn2Y4o"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch the video</a></div>
+      <div class="job left" id="aaron-cuha" data-at="1.4" data-from="1.335" data-to="1.460"><h2>Aaron Cuha</h2><p>A coach with 127K subscribers needs videos people click. I edit them and make the thumbnails.</p><a class="watch" href="https://www.youtube.com/@aaroncuha"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
+      <div class="job left" id="living-in-cabo" data-at="1.67" data-from="1.622" data-to="1.748"><h2>Living in Cabo</h2><p>People want to look around a home long before they fly to Mexico. I manage the channel that opens the door.</p><a class="watch" href="https://www.youtube.com/@livingincabo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
+      <div class="job right" id="core-5" data-at="1.850" data-from="1.785" data-to="1.910"><h2>Core-5</h2><p>We were friends with stories to tell, so we made our own short films and comedy.</p><a class="watch" href="https://www.youtube.com/channel/UCilGcKY_vVOYIvkDMtr1h6A/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the films</a></div>
+      <div class="job left" id="creative-brothers" data-at="2.000" data-from="1.935" data-to="2.060"><h2>Creative Brothers</h2><p>A karaoke studio needed videos for its songs. I was their video editor and graphic designer.</p><a class="watch" href="https://www.youtube.com/@CreativeBrothers977"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
+      <div class="job right" id="designs" data-at="2.150" data-from="2.085" data-to="2.210"><h2>Design</h2><p>When an idea needs one strong picture: photo art, banners, thumbnails and covers.</p><a class="watch" href="work.html#design">See the designs</a></div>
+      <div class="job left" id="contact" data-at="2.300" data-from="2.245" data-to="3"><h2>Your project is next.</h2>
+        <fieldset id="needs"><legend>What are you stuck on? Pick any.</legend>
+          <label><input type="checkbox" value="I have an idea, but no footage."><span>I have no footage</span></label>
+          <label><input type="checkbox" value="I have footage, but no finished video."><span>I have footage, no video</span></label>
+          <label><input type="checkbox" value="I need thumbnails or designs."><span>I need designs</span></label>
+          <label><input type="checkbox" value="I post, but nobody stops to watch."><span>Nobody stops to watch</span></label>
+          <label><input type="checkbox" value="My channel isn’t growing."><span>My channel isn’t growing</span></label>
+        </fieldset>
+        <p><a class="watch" id="send" href="mailto:thapapawan015@gmail.com">Email me about it</a><a class="watch quiet" href="work.html">See all my work</a></p>
+        <p class="mail"><a id="email" href="mailto:thapapawan015@gmail.com">thapapawan015@gmail.com</a> <button id="copy" type="button">Copy address</button></p>
       </div>
     </main>
     <!-- The names on the parts of the lens, front of the lens first -->
@@ -58,15 +76,18 @@
       <li><span>Acting</span></li>
     </ul>
     <p class="hint">Scroll to start</p>
+    <p class="clock" aria-hidden="true"><i></i><span>00:00:00</span></p>
+    <button class="hear" type="button" aria-pressed="false" hidden>Sound off</button>
     <a class="skip" href="#work">Skip to the projects</a>
     <div class="progress" aria-hidden="true"></div>
     <div class="cut on" aria-hidden="true"></div>
   </div>
 </header>
 
-<script src="script.js?v=4"></script>
-<script src="three.min.js?v=4"></script>
-<script src="cinema.js?v=4"></script>
-<script src="journey.js?v=4"></script>
+<script src="script.js?v=5"></script>
+<script src="three.min.js?v=5"></script>
+<script src="sound.js?v=5"></script>
+<script src="cinema.js?v=5"></script>
+<script src="journey.js?v=5"></script>
 </body>
 </html>
