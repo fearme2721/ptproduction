@@ -300,6 +300,7 @@ function start() {
     // on squarer screens, stand further back so the whole camera fits
     const back = tall ? 1 : 1 + Math.max(0, 1.6 / eye.aspect - 1) * mix(1, 0.6, ease(p, 0.05, 0.11)) * (1 - ease(p, 0.18, 0.235));
     eye.position.set(on(1), on(2), z).multiplyScalar(back); eye.lookAt(on(4) / back, on(5), on(6));
+    if (!tall) eye.translateZ(Math.max(0, 1.65 / eye.aspect - 1) * 12 * ease(p, 1, 1.05)); // room for the projects on squarer screens
     // breathe like a camera on a shoulder, and lean toward the mouse
     eye.translateX(pointer.nowX * 0.45 + Math.sin(time * 0.31) * 0.07); eye.translateY(-pointer.nowY * 0.25 + Math.sin(time * 0.43) * 0.05);
     eye.rotateZ(Math.sin(time * 0.27) * 0.006); eye.rotateY(-pointer.nowX * 0.025);
