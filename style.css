@@ -41,31 +41,55 @@ nav .name { margin-right: auto; }
 .words h1 { font-size: clamp(52px, 10vw, 156px); }
 .words h1 + p { font-size: clamp(18px, 1.7vw, 24px); font-weight: 500; margin-top: 14px; }
 .big { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -.02em; }
-.small { font-size: clamp(18px, 1.7vw, 24px); font-weight: 500; }
+.small { text-wrap: balance; font-size: clamp(18px, 1.7vw, 24px); font-weight: 500; }
 .moving .small { margin-top: 12px; max-width: 24em; }
 .watch { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; background: var(--white); color: var(--deep); font-weight: 600; text-decoration: none; transition: background .2s; }
 .words .watch { margin: 0 8px 8px 0; }
-.watch + .watch { background: var(--deep); color: var(--white); }
-.watch:hover, .watch + .watch:hover { color: var(--deep); background: var(--light); }
+.watch:hover { background: var(--light); }
 .watch svg { fill: currentColor; }
 
 /* OPENING, 3D version: journey.js adds the class "moving" when 3D works */
-.moving #top { height: 1050vh; }
-.moving .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0c1218; color: var(--white); transition: color .6s; }
-.moving .stage.pale { color: var(--deep); }
-.moving #scene, .moving .frame { display: block; position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
-.moving .frame { opacity: 0; }
+.moving { --bar: clamp(52px, 9vh, 84px); --side: max(4vw, 18px, calc((100vw - 1440px) / 2)); }
+.moving #top { height: 1900vh; }
+.moving .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; color: var(--white); }
+.moving #scene { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.moving .frame { display: none; }
+/* black bars above and below, as in a cinema. The menu and the hint sit on them */
+.moving .stage::before, .moving .stage::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: var(--bar); background: #000; }
+.moving .stage::before { top: 0; }
+.moving .stage::after { bottom: 0; }
+.moving nav { height: var(--bar); padding-block: 0; align-items: center; }
 .moving .words { display: block; padding: 0; }
-.moving .words > div { position: absolute; opacity: 0; pointer-events: none; }
-.moving .words > .low { left: max(4vw, 18px, calc((100vw - 1440px) / 2)); right: 18px; bottom: clamp(84px, 11vh, 120px); }
-.moving .words > .top { left: max(4vw, 18px, calc((100vw - 1440px) / 2)); right: 18px; top: clamp(72px, 11vh, 120px); font-size: clamp(38px, 6vw, 88px); }
+.moving .words > div { position: absolute; opacity: 0; pointer-events: none; transform: translateY(var(--shift, 0)); text-shadow: 0 0 40px rgba(0, 0, 0, .45); }
+.moving .words > .low { left: var(--side); right: 18px; bottom: calc(var(--bar) + clamp(24px, 5vh, 56px)); }
+.moving .words > .top { left: var(--side); right: 18px; top: calc(var(--bar) + clamp(18px, 4vh, 44px)); font-size: clamp(36px, 5.4vw, 80px); }
+.moving .words > .job { top: 50%; width: min(38vw, 560px); transform: translateY(calc(-50% + var(--shift, 0px))); }
+.moving .job.left { left: var(--side); }
+.moving .job.right { right: var(--side); }
 .moving .big { font-size: 1em; font-weight: 500; line-height: 1.02; letter-spacing: -.035em; }
-.moving .hint, .moving .skip { display: block; position: absolute; bottom: 26px; font-weight: 600; }
-.moving .hint { left: max(4vw, 18px, calc((100vw - 1440px) / 2)); padding: 10px 0; }
-.moving .skip { right: max(4vw, 18px, calc((100vw - 1440px) / 2)); padding: 10px 0; text-underline-offset: 6px; }
+.moving .hint, .moving .skip { display: flex; align-items: center; position: absolute; z-index: 2; bottom: 0; height: var(--bar); font-weight: 600; }
+.moving .hint { left: var(--side); }
+.moving .skip { right: var(--side); text-underline-offset: 6px; }
+.progress, .cut { display: none; }
+.moving .progress { display: block; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; background: #ff4134; transform: scaleX(0); transform-origin: left; }
+.moving .cut { display: block; position: absolute; inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; transition: opacity .45s; }
+.moving .cut.on { opacity: 1; }
 
-.moving .skip { padding: 10px 16px; background: var(--deep); color: var(--white); text-decoration: none; }
-.moving .skip:hover { background: var(--white); color: var(--deep); }
+/* PROJECTS */
+.job { max-width: 34em; text-wrap: balance; }
+.moving .job::before { content: ""; position: absolute; z-index: -1; inset: -35% -25%; background: radial-gradient(closest-side, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); }
+.job + .job { margin-top: 48px; }
+.moving .job { margin: 0; }
+.job h2 { font-size: clamp(36px, 5vw, 76px); }
+.job h2 + p { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; margin: 14px 0 22px; }
+.words .mail { margin: 0 0 22px; }
+.words .mail a { font-size: clamp(20px, 2.2vw, 32px); }
+.words button.watch { min-height: 0; }
+
+/* ALL MY WORK, the second page */
+.plain nav { position: sticky; top: 0; background: var(--deep); }
+.plain h1 { font-size: clamp(38px, 5.6vw, 80px); }
+.plain section { scroll-margin-top: 40px; }
 
 /* Names pinned to the parts of the lens. In the plain version they are not shown, because "What I do" lists them. */
 .parts { display: none; list-style: none; }
@@ -163,6 +187,7 @@ dialog div { display: flex; justify-content: space-between; align-items: center;
   .split { grid-template-columns: minmax(0, 1fr); }
   .frame { aspect-ratio: 1 / 1.05; }
   nav { justify-content: space-between; }
+  .moving .words > .job { top: auto; bottom: calc(var(--bar) + 20px); left: 18px; right: 18px; width: auto; transform: translateY(var(--shift, 0)); }
   nav .name { display: none; }
   .numbers { grid-template-columns: minmax(0, 1fr); }
   .skills li { grid-template-columns: minmax(0, 1fr); }

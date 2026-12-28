@@ -42,14 +42,14 @@ function make(tag, props = {}, ...children) {
   return el;
 }
 
-for (const [place, list] of Object.entries(videos)) for (const v of list) {
+for (const [place, list] of Object.entries(videos)) for (const v of $(place) ? list : []) {
   $(place).append(make('a', { href: `https://www.youtube.com/watch?v=${v.id}` },
     make('span', {}, make('img', { src: `images/${v.image}`, alt: '', loading: 'lazy' })),
     make('h3', { textContent: v.title }),
     make('p', { textContent: v.note })));
 }
 
-for (const d of designs) {
+for (const d of $('gallery') ? designs : []) {
   const img = make('img', { src: `images/${d.image}`, alt: `${d.title}, ${d.text}`, loading: 'lazy' });
   const open = make('button', { type: 'button', ariaLabel: `See ${d.title} larger` }, img);
   open.style.height = d.height;
@@ -62,8 +62,8 @@ for (const d of designs) {
   figure.style.gridColumn = `span ${d.columns}`;
   $('gallery').append(figure);
 }
-$('viewer-close').addEventListener('click', () => $('viewer').close());
-$('viewer').addEventListener('click', e => { if (e.target === $('viewer')) $('viewer').close(); });
+if ($('viewer')) $('viewer-close').addEventListener('click', () => $('viewer').close());
+if ($('viewer')) $('viewer').addEventListener('click', e => { if (e.target === $('viewer')) $('viewer').close(); });
 
 $('copy').addEventListener('click', async () => {
   const b = $('copy');
