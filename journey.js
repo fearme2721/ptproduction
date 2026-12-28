@@ -105,7 +105,7 @@ function start() {
       const g = t.image.getContext('2d'), s = Math.max(w / img.width, h / img.height);
       g.drawImage(img, (w - img.width * s) / 2, (h - img.height * s) / 2, img.width * s, img.height * s);
       if (decorate) decorate(g, w, h);
-      t.needsUpdate = true;
+      t.needsUpdate = true; renderer.initTexture(t); // send it to the graphics card now, not in the middle of the journey
     });
     return t;
   }
@@ -377,7 +377,7 @@ function start() {
     requestAnimationFrame(tick);
     if (document.hidden || track.getBoundingClientRect().bottom <= 0) { last = 0; return; }
     const dt = last ? Math.min(100, now - last) : 16;
-    if (last) { slow += now - last; if (++seen === 40) { if (slow / 40 > 30 && sharp > 0.6) { sharp = Math.max(0.6, sharp * 0.75); size(); } slow = seen = 0; } }
+    if (last && now - last < 100) { slow += now - last; if (++seen === 60) { if (slow / 60 > 30 && sharp > 0.75) { sharp = Math.max(0.75, sharp * 0.8); size(); } slow = seen = 0; } }
     last = now; at += (goal() - at) * (1 - Math.exp(-dt / 260)); // a heavy camera: it glides after the scroll
     pointer.nowX += (pointer.x - pointer.nowX) * (1 - Math.exp(-dt / 500)); pointer.nowY += (pointer.y - pointer.nowY) * (1 - Math.exp(-dt / 500));
     show(at, now / 1000);
@@ -392,7 +392,7 @@ function start() {
   if (placeOf(location.hash) !== null) requestAnimationFrame(() => jump(placeOf(location.hash)));
   setTimeout(() => cut.classList.remove('on'), 300);
   canvas.addEventListener('webglcontextlost', () => root.classList.remove('moving'));
-  size(); requestAnimationFrame(tick);
+  size(); renderer.compile(scene, eye); requestAnimationFrame(tick); // prepare every scene before the start
   window.journeyTo = show; // for testing: journeyTo(0.5, 0) shows the halfway point
 }
 }
