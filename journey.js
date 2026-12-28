@@ -214,7 +214,9 @@ function start() {
   let tall = false, wide = 1, high = 1;
   function show(p, time) {
     const way = tall ? upright : route, on = col => between(p, col, way), z = on(3);
-    eye.position.set(on(1), on(2), z); eye.lookAt(on(4), on(5), on(6));
+    // on squarer screens, stand further back so the whole camera fits
+    const back = tall ? 1 : 1 + Math.max(0, 1.6 / eye.aspect - 1) * mix(1, 0.6, ease(p, 0.05, 0.11)) * (1 - ease(p, 0.18, 0.235));
+    eye.position.set(on(1), on(2), z).multiplyScalar(back); eye.lookAt(on(4) / back, on(5), on(6));
     eye.rotation.z += Math.sin(time * 0.4) * 0.006 * (1 - ease(p, 0.89, 0.95));
     // move the picture down a little to leave room for the words at the top
     const drop = (tall ? 0.05 : 0.1) * (ease(p, 0.05, 0.1) - ease(p, 0.2, 0.25)) + (tall ? 0.06 : 0.13) * (ease(p, 0.35, 0.4) - 0.6 * ease(p, 0.7, 0.77) - 0.4 * ease(p, 0.84, 0.88));
@@ -256,7 +258,7 @@ function start() {
     // names of the lens parts: each one is pinned to its part, on alternate sides
     const named = Math.min(ease(p, 0.09, 0.12), 1 - ease(p, 0.18, 0.205));
     skills.forEach((li, i) => {
-      const [part, r, depth, x0 = 0, y0 = 0] = pins[i], side = i % 2 ? -1 : 1, reach = tall ? 14 : 34 + 22 * ((i >> 1) % 2);
+      const [part, r, depth, x0 = 0, y0 = 0] = pins[i], side = i % 2 ? -1 : 1, reach = tall ? 14 : [34, 60, 56, 30, 34, 34, 56][i];
       li.style.opacity = named; if (!named) return;
       if (tall) spot.set(side * r, y0, depth); else spot.set(x0, side * r, depth);
       spot.z += part.position.z; spot.project(eye);
