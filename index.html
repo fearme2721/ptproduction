@@ -2,91 +2,114 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pawan portfolio</title>
-<meta name="description" content="Pawan, video editor and designer. Selected work, services and contact details.">
+<title>Pawan Thapa</title>
+<meta name="description" content="Pawan Thapa directs, edits and animates music videos and YouTube channels from Kathmandu, Nepal.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- 1. FIRST SCREEN: the scene, your name, and the timeline that controls it -->
-<header class="hero">
-  <div class="scene">
-    <canvas id="scene" role="img" aria-label="Illustration of a white house on a cliff above the sea. The time of day follows the timeline below."></canvas>
+<!-- 1. OPENING: one frame from the newest film, then one sentence about you -->
+<header>
+  <div class="opening">
+    <img src="images/film-falling.jpg" alt="Frame from Der Ho Gayi: an animated figure sinks through blue water toward the dark.">
     <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
+      <a class="name" href="#top">Pawan Thapa</a>
+      <a href="#film">Film</a>
+      <a href="#youtube">YouTube</a>
+      <a href="#design">Design</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="intro">
-      <h1>Pawan</h1>
-      <p>Video editor and designer. I cut property films and music videos, and design the graphics that go with them.</p>
-    </div>
+    <a class="watch" href="https://www.youtube.com/watch?v=I6zrKYk7mBQ">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>
+      Watch Der Ho Gayi
+    </a>
   </div>
-  <div class="timeline">
-    <div class="controls">
-      <button id="play" type="button" aria-label="Play">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="play-icon" d="M7 4l13 8-13 8z"/></svg>
-      </button>
-      <span id="timecode">00:00:00</span>
-      <span class="hint">Drag to change the light</span>
-    </div>
-    <div class="strip">
-      <canvas id="film" aria-hidden="true"></canvas>
-      <input id="scrub" type="range" min="0" max="1000" value="660" aria-label="Time of day">
-    </div>
-    <div class="marks" aria-hidden="true"><span>First light</span><span>Midday</span><span>Golden hour</span><span>Night</span></div>
+  <div class="wrap statement">
+    <h1>I direct, edit and animate music videos and YouTube channels.</h1>
+    <p>Pawan Thapa, Kathmandu, Nepal. Working with artists, coaches and brands since 2017.</p>
   </div>
 </header>
 
-<main>
-  <!-- 2. WORK: the projects are listed at the top of script.js -->
-  <section id="work" class="band">
-    <div class="head">
-      <h2>Selected work</h2>
-      <p>Move across a picture to scrub through it. These four are sample projects.</p>
+<main id="top">
+  <!-- 2. FILM: a case study of one project -->
+  <section id="film" class="wrap">
+    <div class="split">
+      <div>
+        <h2>Der Ho Gayi</h2>
+        <p class="lead">An animated music video for a Nepali and Hindi rap song about seeing, too late, what you have lost.</p>
+      </div>
+      <dl>
+        <div><dt>Role</dt><dd>Director and animator</dd></div>
+        <div><dt>Artist</dt><dd>Sujan Gurung ft. Karen Moktan</dd></div>
+        <div><dt>Mix and master</dt><dd>Ashalboy, Mango Tone Studio</dd></div>
+        <div><dt>Released</dt><dd>December 2026</dd></div>
+        <div><dt>Length</dt><dd>3 min 52 sec</dd></div>
+      </dl>
     </div>
-    <div class="projects" id="projects"></div>
+    <div class="stills">
+      <img src="images/film-forest.jpg" alt="Film frame: a small figure runs through a pale forest, seen over a huge tree root.">
+      <img src="images/film-rain.jpg" alt="Film frame: a young man looks up into the rain in a dark forest.">
+      <img src="images/film-water.jpg" alt="Film frame: a face under water with light moving across it.">
+    </div>
   </section>
 
-  <!-- 3. SERVICES: drawn like the tracks in an editing program -->
-  <section id="services" class="band">
-    <div class="head">
-      <h2>What goes into a finished video</h2>
-      <p>Hire me for the whole timeline or a single track.</p>
+  <!-- 3. YOUTUBE: the videos are listed at the top of script.js -->
+  <section id="youtube" class="wrap">
+    <div class="split">
+      <div>
+        <h2>Aaron Cuha</h2>
+        <p class="lead">Video editing and thumbnails for a speaker and coach who teaches real estate agents to grow on YouTube.</p>
+      </div>
+      <p class="figure"><strong>127K</strong> subscribers on <a href="https://www.youtube.com/@aaroncuha">the channel</a>, December 2026</p>
     </div>
-    <ul class="tracks">
-      <li style="--from:0%;--to:100%"><h3>Editing</h3><p><span>Choosing the shots, the order and the pace</span></p></li>
-      <li style="--from:14%;--to:92%"><h3>Color</h3><p><span>Matching every shot and setting the mood</span></p></li>
-      <li style="--from:4%;--to:70%"><h3>Titles</h3><p><span>Names, captions and moving graphics</span></p></li>
-      <li style="--from:30%;--to:100%"><h3>Thumbnails and decks</h3><p><span>The still images that get it seen</span></p></li>
-    </ul>
+    <div class="videos" id="videos"></div>
   </section>
 
-  <!-- 4. ABOUT -->
-  <section id="about" class="band">
-    <h2>I like the moment when separate shots start to feel like one place.</h2>
-    <div>
-      <p>I’m Pawan. I edit video, and I design the thumbnails, titles and presentations around it, so everything looks like it came from the same hand.</p>
-      <p>I’m also learning to design websites. This is my first one, and the scene at the top is drawn entirely in code.</p>
+  <!-- 4. DESIGN -->
+  <section id="design">
+    <div class="wrap">
+      <h2>Design</h2>
+      <p class="lead">Photo art, channel banners, thumbnails and website covers.</p>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT -->
+  <section id="about">
+    <div class="wrap split">
+      <div>
+        <h2>About</h2>
+        <p class="lead">I like designs that do what they’re meant to do. Make it clean, make it clear.</p>
+        <p>I take a project from storyboard and raw footage through to titles, 2D and 3D animation, thumbnails and social posts. I work in Premiere Pro, After Effects, Photoshop and Canva.</p>
+      </div>
+      <dl>
+        <div><dt>Since 2021</dt><dd>got social<span>Video editor, graphic designer and social media manager</span></dd></div>
+        <div><dt>2018 to 2020</dt><dd>Creative Brothers<span>Video editor and graphic designer</span></dd></div>
+        <div><dt>Since 2017</dt><dd>Core-5<span>Director and video editor</span></dd></div>
+      </dl>
     </div>
   </section>
 </main>
 
-<!-- 5. CONTACT -->
-<footer id="contact" class="band">
-  <h2>Have footage that needs a home?</h2>
-  <p>Tell me what you filmed, where it will be shown and when you need it.</p>
+<!-- 6. CONTACT -->
+<footer id="contact" class="wrap">
+  <h2>Have a project in mind?</h2>
   <div class="mail">
-    <a id="email" href="mailto:hello@example.com">hello@example.com</a>
+    <a id="email" href="mailto:thapapawan015@gmail.com">thapapawan015@gmail.com</a>
     <button id="copy" type="button">Copy address</button>
   </div>
-  <p class="end"><span>Pawan</span><a href="#">Back to top</a></p>
+  <p class="end"><span>Pawan Thapa, Kathmandu</span><a href="#">Back to top</a></p>
 </footer>
+
+<!-- The large view that opens when a design is clicked -->
+<dialog id="viewer" aria-label="Large picture">
+  <img id="viewer-image" src="data:," alt="">
+  <div><p id="viewer-title"></p><button id="viewer-close" type="button">Close</button></div>
+</dialog>
 
 <script src="script.js"></script>
 </body>
