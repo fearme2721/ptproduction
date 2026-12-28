@@ -184,6 +184,12 @@ function start() {
   const dot = drawn(64, 64, g => { g.fillStyle = '#fff'; g.beginPath(); g.arc(32, 32, 26, 0, 7); g.fill(); });
   grow.add(new T.Points(cg, new T.PointsMaterial({ map: dot, size: 0.34, vertexColors: true, transparent: true, alphaTest: 0.3, depthWrite: false })));
 
+  // The YouTube Play Button award: a silver plaque that turns as you pass it
+  const award = new T.Group(); award.position.set(-1.8, 9.2, -163); grow.add(award);
+  const silver = solid('#a3b1ba', { shininess: 120, specular: '#ffffff', fog: false }), plaque = new T.ExtrudeGeometry(rounded(5.4, 3.8, 0.9), { depth: 0.35, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.12, bevelSegments: 4, curveSegments: 10 }); plaque.translate(0, 0, -0.17); add(award, plaque, silver);
+  const play = new T.Shape(); play.moveTo(-0.65, 0.95); play.lineTo(1.05, 0); play.lineTo(-0.65, -0.95); play.closePath();
+  add(award, new T.ExtrudeGeometry(play, { depth: 0.2, bevelEnabled: false }), flat('#0a1117', { fog: false }), 0, 0, 0.3);
+
   /* 5. WATCH IT: the big screen */
   const screen = new T.Group(); screen.position.set(0, 19, -196); grow.add(screen);
   add(screen, new T.BoxGeometry(25, 10.9, 0.3), flat('#091016', { fog: false }), 0, 0, -0.2);
@@ -234,6 +240,8 @@ function start() {
     glow.scale.setScalar(1.9 * (1 + 0.12 * Math.sin(time * 5)) * blink); ball.scale.setScalar(p < 0.18 ? 0.8 : 1);
     const tail = Math.floor(ease(p, 0.855, 0.91) * 245); ribbon.setDrawRange(tail * 48, p < 0.745 ? 0 : (Math.floor(grown * 260) - tail) * 48);
     const power = ease(p, 0.835, 0.87); screen.visible = power > 0; screen.scale.set(ease(p, 0.83, 0.85), Math.max(0.01, power), 1); // the screen switches on
+
+    award.scale.setScalar(ease(p, 0.755, 0.79)); award.visible = p > 0.755 && p < 0.87; award.rotation.set(-0.05, Math.sin(time * 0.9) * 0.35 - 0.1, 0);
 
     if (edit.visible) {
       edit.position.y = -16 * ease(p, 0.515, 0.61); // the timeline falls away

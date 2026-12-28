@@ -1,15 +1,28 @@
 {
-/* YOUTUBE VIDEOS
+/* VIDEOS
+   Each list fills the part of the page with the same name.
    To add one, save its thumbnail in the images folder and copy a line below.
    "id" is the part of the YouTube address after v= */
-const videos = [
+const videos = {
+ 'core-videos': [
+  { id: 'RWMAWncfzYU', title: 'Detective in Movies Be Like', note: 'Short film', image: 'core-detective.jpg' },
+  { id: '4SydCFVASqM', title: 'The Last Student', note: 'Short film', image: 'core-last-student.jpg' },
+  { id: 'EIV2n00y_5g', title: 'Online Shopping Experience', note: 'Sponsored comedy sketch', image: 'core-shopping.jpg' },
+ ],
+ 'creative-videos': [
+  { id: 'Gh-IBWXGACg', title: 'Kehi Mitho Baat Gara', note: '1.4M views', image: 'karaoke-kehi-mitho.jpg' },
+  { id: 'kpAQf2SR2sk', title: 'Samjhana Haru Lai', note: '531K views', image: 'karaoke-samjhana.jpg' },
+  { id: 'GKe3q59983Q', title: 'Aankhama Timilai', note: '405K views', image: 'karaoke-aankhama.jpg' },
+ ],
+ 'videos': [
   { id: 'SZa6X_uWkIQ', title: 'Basics of Claude Code and Claude Cowork', note: '112K views', image: 'yt-claude.jpg' },
   { id: 'CYlwaFFNwSc', title: 'The Truth About YouTube Algorithm 2026', note: '71K views', image: 'yt-gemini.jpg' },
   { id: 'uHoD_jKhixc', title: 'Why Real Estate Agents Fail at YouTube Strategy 2026', note: '51K views', image: 'yt-listings.jpg' },
   { id: 'J7kTvDzEoPI', title: 'The Power of Pressing Record', note: '11K views', image: 'yt-record.jpg' },
   { id: '4boAPf4_VUM', title: 'Real Estate YouTube Strategy, Say This in Your First 30 Seconds', note: 'New in December 2026', image: 'yt-keywords.jpg' },
   { id: 'OyeEYypk304', title: 'The Real Estate YouTube Strategy 99% of Agents Ignore', note: 'New in December 2026', image: 'yt-first.jpg' },
-];
+ ],
+};
 
 /* DESIGNS
    "columns" is how much of the 12-column row a picture takes.
@@ -29,8 +42,8 @@ function make(tag, props = {}, ...children) {
   return el;
 }
 
-for (const v of videos) {
-  $('videos').append(make('a', { href: `https://www.youtube.com/watch?v=${v.id}` },
+for (const [place, list] of Object.entries(videos)) for (const v of list) {
+  $(place).append(make('a', { href: `https://www.youtube.com/watch?v=${v.id}` },
     make('span', {}, make('img', { src: `images/${v.image}`, alt: '', loading: 'lazy' })),
     make('h3', { textContent: v.title }),
     make('p', { textContent: v.note })));

@@ -41,6 +41,8 @@ nav .name { margin-right: auto; }
 .words h1 { font-size: clamp(52px, 10vw, 156px); }
 .words h1 + p { font-size: clamp(18px, 1.7vw, 24px); font-weight: 500; margin-top: 14px; }
 .big { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -.02em; }
+.small { font-size: clamp(18px, 1.7vw, 24px); font-weight: 500; }
+.moving .small { margin-top: 12px; max-width: 24em; }
 .watch { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; background: var(--white); color: var(--deep); font-weight: 600; text-decoration: none; transition: background .2s; }
 .words .watch { margin: 0 8px 8px 0; }
 .watch + .watch { background: var(--deep); color: var(--white); }
@@ -99,8 +101,14 @@ dd span { display: block; font-weight: 400; }
 
 /* FILM */
 #services { padding-top: clamp(56px, 7vw, 110px); }
-#film { padding-top: 0; }
-#film .split { margin-top: clamp(36px, 5vw, 72px); }
+#growth, #film { padding-top: 0; }
+
+/* GROWTH */
+.numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 100px); margin-top: clamp(32px, 4vw, 60px); }
+.numbers p { max-width: 22em; }
+.numbers svg { display: block; height: clamp(61px, 8.55vw, 129px); margin-bottom: 10px; }
+.numbers rect { fill: #cfd8dc; }
+.numbers path { fill: var(--deep); }
 .stills { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.2vw, 18px); margin-top: clamp(40px, 5vw, 76px); }
 .stills img:first-child { grid-column: 1 / -1; }
 
@@ -111,7 +119,7 @@ dd span { display: block; font-weight: 400; }
 .poster { overflow: hidden; }
 
 /* YOUTUBE */
-#youtube { padding-top: 0; }
+#youtube, #core, #creative { padding-top: 0; }
 .figure { color: var(--soft); }
 .figure strong { display: block; font-size: clamp(64px, 9vw, 136px); font-weight: 500; line-height: .95; letter-spacing: -.04em; color: var(--light); margin-bottom: 10px; }
 .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3.4vw, 52px) clamp(12px, 1.6vw, 24px); margin-top: clamp(40px, 5vw, 76px); }
@@ -156,6 +164,7 @@ dialog div { display: flex; justify-content: space-between; align-items: center;
   .frame { aspect-ratio: 1 / 1.05; }
   nav { justify-content: space-between; }
   nav .name { display: none; }
+  .numbers { grid-template-columns: minmax(0, 1fr); }
   .skills li { grid-template-columns: minmax(0, 1fr); }
   .parts { font-size: 15px; }
   .videos { grid-template-columns: 1fr 1fr; }
