@@ -20,8 +20,8 @@ button { font: 600 16px var(--text); border: 0; cursor: pointer; }
 
 /* TYPE: one typeface, three sizes */
 h1, h2 { font-weight: 500; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
-h1 { font-size: clamp(34px, 4.2vw, 62px); }
 h2 { font-size: clamp(38px, 5.6vw, 80px); }
+.project { font-size: clamp(30px, 3.8vw, 56px); font-weight: 500; line-height: 1.05; letter-spacing: -.03em; }
 .lead { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; max-width: 30em; margin-top: 20px; }
 
 /* LAYOUT */
@@ -29,19 +29,66 @@ h2 { font-size: clamp(38px, 5.6vw, 80px); }
 section { padding-block: clamp(72px, 10vw, 150px); }
 .split { display: grid; grid-template-columns: 7fr 5fr; gap: 40px clamp(32px, 6vw, 100px); align-items: end; }
 
-/* OPENING */
-.opening { position: relative; overflow: hidden; }
-.opening img { aspect-ratio: 2.42; object-fit: cover; animation: push 16s ease-out both; }
-@keyframes push { from { transform: scale(1.12); } to { transform: scale(1); } }
-nav { position: absolute; inset: 0 0 auto; display: flex; gap: clamp(8px, 2.4vw, 36px); padding: 14px max(4vw, 18px, calc((100vw - 1440px) / 2)); background: linear-gradient(rgba(10, 17, 23, .72), rgba(10, 17, 23, 0)); }
+/* OPENING, plain version: a film frame with the text under it */
+nav { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; gap: clamp(8px, 2.4vw, 36px); padding: 14px max(4vw, 18px, calc((100vw - 1440px) / 2)); }
 nav a { padding: 10px 0; font-weight: 600; text-decoration: none; }
 nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 nav .name { margin-right: auto; }
-.watch { position: absolute; right: max(4vw, 18px, calc((100vw - 1440px) / 2)); bottom: clamp(16px, 3vw, 36px); display: flex; align-items: center; gap: 12px; padding: 14px 22px; background: var(--white); color: var(--deep); font-weight: 600; text-decoration: none; transition: background .2s; }
-.watch:hover { background: var(--light); }
+.stage { position: relative; }
+.frame { aspect-ratio: 2.42; object-fit: cover; }
+#scene, .hint, .skip { display: none; }
+.words { display: grid; gap: 14px; padding: clamp(28px, 4vw, 56px) max(4vw, 18px, calc((100vw - 1440px) / 2)) 0; }
+.words h1 { font-size: clamp(52px, 10vw, 156px); }
+.words h1 + p { font-size: clamp(18px, 1.7vw, 24px); font-weight: 500; margin-top: 14px; }
+.big { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -.02em; }
+.watch { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; background: var(--white); color: var(--deep); font-weight: 600; text-decoration: none; transition: background .2s; }
+.words .watch { margin: 0 8px 8px 0; }
+.watch + .watch { background: var(--deep); color: var(--white); }
+.watch:hover, .watch + .watch:hover { color: var(--deep); background: var(--light); }
 .watch svg { fill: currentColor; }
-.statement { display: grid; grid-template-columns: 9fr 3fr; gap: 24px clamp(32px, 4vw, 60px); align-items: end; padding-block: clamp(32px, 4vw, 60px); }
-.statement p { color: var(--soft); }
+
+/* OPENING, 3D version: journey.js adds the class "moving" when 3D works */
+.moving #top { height: 1050vh; }
+.moving .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0c1218; color: var(--white); transition: color .6s; }
+.moving .stage.pale { color: var(--deep); }
+.moving #scene, .moving .frame { display: block; position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.moving .frame { opacity: 0; }
+.moving .words { display: block; padding: 0; }
+.moving .words > div { position: absolute; opacity: 0; pointer-events: none; }
+.moving .words > .low { left: max(4vw, 18px, calc((100vw - 1440px) / 2)); right: 18px; bottom: clamp(84px, 11vh, 120px); }
+.moving .words > .top { left: max(4vw, 18px, calc((100vw - 1440px) / 2)); right: 18px; top: clamp(72px, 11vh, 120px); font-size: clamp(38px, 6vw, 88px); }
+.moving .big { font-size: 1em; font-weight: 500; line-height: 1.02; letter-spacing: -.035em; }
+.moving .hint, .moving .skip { display: block; position: absolute; bottom: 26px; font-weight: 600; }
+.moving .hint { left: max(4vw, 18px, calc((100vw - 1440px) / 2)); padding: 10px 0; }
+.moving .skip { right: max(4vw, 18px, calc((100vw - 1440px) / 2)); padding: 10px 0; text-underline-offset: 6px; }
+
+.moving .skip { padding: 10px 16px; background: var(--deep); color: var(--white); text-decoration: none; }
+.moving .skip:hover { background: var(--white); color: var(--deep); }
+
+/* Names pinned to the parts of the lens. In the plain version they are not shown, because "What I do" lists them. */
+.parts { display: none; list-style: none; }
+.moving .parts { display: block; }
+.parts li { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; font-weight: 600; white-space: nowrap; }
+.parts li::before { content: ""; position: absolute; background: var(--white); }
+.parts span { position: absolute; }
+.parts .up::before, .parts .down::before { left: 0; width: 2px; height: var(--reach); }
+.parts .up::before { bottom: 0; }
+.parts .up span { bottom: calc(var(--reach) + 6px); transform: translateX(-50%); }
+.parts .down span { top: calc(var(--reach) + 6px); transform: translateX(-50%); }
+.parts .to-left::before, .parts .to-right::before { top: 0; height: 2px; width: var(--reach); }
+.parts .to-left::before { right: 0; }
+.parts .to-right span { left: calc(var(--reach) + 6px); transform: translateY(-50%); }
+.parts .to-left span { right: calc(var(--reach) + 6px); transform: translateY(-50%); }
+
+/* WHAT I DO */
+.skills { list-style: none; margin-top: clamp(32px, 4vw, 60px); border-bottom: 1px solid var(--line); }
+.skills li { display: grid; grid-template-columns: 5fr 5fr 3fr; gap: 6px 32px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); }
+.skills h3 { font-size: clamp(26px, 3vw, 44px); font-weight: 500; line-height: 1.1; letter-spacing: -.025em; }
+.skills p { color: var(--soft); }
+.skills a { padding: 8px 0; font-weight: 600; color: var(--light); text-underline-offset: 6px; }
+
+.moving nav::before { content: ""; position: absolute; inset: 0 0 -30px; z-index: -1; pointer-events: none; background: linear-gradient(rgba(10, 17, 23, .7), rgba(10, 17, 23, 0)); transition: opacity .6s; }
+.moving .pale nav::before { opacity: 0; }
 
 /* CREDITS AND JOBS */
 dl div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); }
@@ -51,9 +98,17 @@ dd { font-weight: 600; }
 dd span { display: block; font-weight: 400; }
 
 /* FILM */
-#film { padding-top: clamp(56px, 7vw, 110px); }
+#services { padding-top: clamp(56px, 7vw, 110px); }
+#film { padding-top: 0; }
+#film .split { margin-top: clamp(36px, 5vw, 72px); }
 .stills { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.2vw, 18px); margin-top: clamp(40px, 5vw, 76px); }
 .stills img:first-child { grid-column: 1 / -1; }
+
+/* ACTING */
+#acting { padding-top: 0; }
+#acting .split { align-items: center; }
+#acting dl { margin: 32px 0 28px; }
+.poster { overflow: hidden; }
 
 /* YOUTUBE */
 #youtube { padding-top: 0; }
@@ -97,10 +152,12 @@ dialog div { display: flex; justify-content: space-between; align-items: center;
 
 /* PHONES: everything below applies only to narrow screens */
 @media (max-width: 760px) {
-  .split, .statement { grid-template-columns: minmax(0, 1fr); }
-  .opening img { aspect-ratio: 1 / 1.05; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .frame { aspect-ratio: 1 / 1.05; }
   nav { justify-content: space-between; }
   nav .name { display: none; }
+  .skills li { grid-template-columns: minmax(0, 1fr); }
+  .parts { font-size: 15px; }
   .videos { grid-template-columns: 1fr 1fr; }
   .videos h3 { font-size: 16px; }
   .gallery figure { grid-column: 1 / -1 !important; }
@@ -110,6 +167,5 @@ dialog div { display: flex; justify-content: space-between; align-items: center;
 @media (max-width: 480px) { .videos { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .opening img { animation: none; }
   .videos img, .gallery img { transition: none; }
 }

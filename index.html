@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pawan Thapa</title>
-<meta name="description" content="Pawan Thapa directs, edits and animates music videos and YouTube channels from Kathmandu, Nepal.">
+<title>PT Production by Pawan Thapa</title>
+<meta name="description" content="PT Production is the work of Pawan Thapa, a videographer, video editor, social media manager and digital marketer in Kathmandu, Nepal.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,34 +12,72 @@
 </head>
 <body>
 
-<!-- 1. OPENING: one frame from the newest film, then one sentence about you -->
-<header>
-  <div class="opening">
-    <img src="images/film-falling.jpg" alt="Frame from Der Ho Gayi: an animated figure sinks through blue water toward the dark.">
+<!-- 1. OPENING: scrolling flies the visitor through a camera, an editing timeline,
+     phones and a growth chart, into the film. The 3D scene is in journey.js.
+     Without 3D, visitors see the film frame and the text. -->
+<header id="top">
+  <div class="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <img class="frame" src="images/film-falling.jpg" alt="Frame from Der Ho Gayi: an animated figure sinks through blue water toward the dark.">
     <nav aria-label="Main">
-      <a class="name" href="#top">Pawan Thapa</a>
-      <a href="#film">Film</a>
-      <a href="#youtube">YouTube</a>
-      <a href="#design">Design</a>
-      <a href="#contact">Contact</a>
+      <a class="name" href="#top">PT Production</a>
+      <a href="#services">What I do</a>
+      <a href="#film">My work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Work with me</a>
     </nav>
-    <a class="watch" href="https://www.youtube.com/watch?v=I6zrKYk7mBQ">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>
-      Watch Der Ho Gayi
-    </a>
-  </div>
-  <div class="wrap statement">
-    <h1>I direct, edit and animate music videos and YouTube channels.</h1>
-    <p>Pawan Thapa, Kathmandu, Nepal. Working with artists, coaches and brands since 2017.</p>
+    <div class="words">
+      <!-- data-from and data-to say when each text shows: 0 is the start of the journey, 1 is the end -->
+      <div class="low" data-from="-1" data-to="0.06"><h1>PT Production</h1><p>by Pawan Thapa, Kathmandu. I film, edit, animate, design, post, promote and act.</p></div>
+      <div class="top" data-from="0.085" data-to="0.205"><p class="big">One person, every part.</p></div>
+      <div class="top" data-from="0.205" data-to="0.262"><p class="big">I film it.</p></div>
+      <div class="top" data-from="0.38" data-to="0.53"><p class="big">I cut it.</p></div>
+      <div class="top" data-from="0.595" data-to="0.73"><p class="big">I put it in people’s hands.</p></div>
+      <div class="top" data-from="0.765" data-to="0.85"><p class="big">I grow the audience.</p></div>
+      <div class="low" data-from="0.95" data-to="2">
+        <a class="watch" href="https://www.youtube.com/watch?v=I6zrKYk7mBQ">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>
+          Watch Der Ho Gayi
+        </a>
+        <a class="watch" href="#contact">Work with me</a>
+      </div>
+    </div>
+    <!-- The names on the parts of the lens, front of the lens first -->
+    <ul class="parts">
+      <li><span>Videography</span></li>
+      <li><span>Video editing</span></li>
+      <li><span>Animation</span></li>
+      <li><span>Graphic design</span></li>
+      <li><span>Social media</span></li>
+      <li><span>Digital marketing</span></li>
+      <li><span>Acting</span></li>
+    </ul>
+    <p class="hint">Scroll to start</p>
+    <a class="skip" href="#services">Skip to the work</a>
   </div>
 </header>
 
-<main id="top">
+<main>
+  <!-- WHAT I DO: every skill, with a link to work that shows it -->
+  <section id="services" class="wrap">
+    <h2>What I can do</h2>
+    <ul class="skills">
+      <li><h3>Videography</h3><p>Planning the shoot and filming it.</p></li>
+      <li><h3>Video editing</h3><p>Cutting raw footage into a finished video.</p><a href="#youtube">See the YouTube videos</a></li>
+      <li><h3>Animation</h3><p>Music videos and motion graphics.</p><a href="#film">See Der Ho Gayi</a></li>
+      <li><h3>Graphic design</h3><p>Thumbnails, banners and photo art.</p><a href="#design">See the designs</a></li>
+      <li><h3>Social media</h3><p>Planning, making and posting for a brand’s pages.</p><a href="#about">See where I’ve done it</a></li>
+      <li><h3>Digital marketing</h3><p>Getting the work in front of the right people.</p></li>
+      <li><h3>Acting</h3><p>Playing roles in music videos.</p><a href="#acting">See Chill Vibes</a></li>
+    </ul>
+  </section>
+
   <!-- 2. FILM: a case study of one project -->
   <section id="film" class="wrap">
+    <h2>What I’ve done</h2>
     <div class="split">
       <div>
-        <h2>Der Ho Gayi</h2>
+        <h3 class="project">Der Ho Gayi</h3>
         <p class="lead">An animated music video for a Nepali and Hindi rap song about seeing, too late, what you have lost.</p>
       </div>
       <dl>
@@ -57,11 +95,28 @@
     </div>
   </section>
 
+  <!-- ACTING -->
+  <section id="acting" class="wrap">
+    <div class="split">
+      <a class="poster" href="https://www.youtube.com/watch?v=VWFCWsn2Y4o"><img src="images/chill-vibes.jpg" alt="Chill Vibes cover: a couple look out over the city at sunset, behind a parked motorbike." loading="lazy"></a>
+      <div>
+        <h3 class="project">Chill Vibes</h3>
+        <p class="lead">I’m in front of the camera too. I act in this music video by Sujan Gurung ft. Amosh Achhami.</p>
+        <dl>
+          <div><dt>Role</dt><dd>Actor</dd></div>
+          <div><dt>Director</dt><dd>Nurbu Tamang</dd></div>
+          <div><dt>Released</dt><dd>November 2025</dd></div>
+        </dl>
+        <a class="watch" href="https://www.youtube.com/watch?v=VWFCWsn2Y4o"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch Chill Vibes</a>
+      </div>
+    </div>
+  </section>
+
   <!-- 3. YOUTUBE: the videos are listed at the top of script.js -->
   <section id="youtube" class="wrap">
     <div class="split">
       <div>
-        <h2>Aaron Cuha</h2>
+        <h3 class="project">Aaron Cuha</h3>
         <p class="lead">Video editing and thumbnails for a speaker and coach who teaches real estate agents to grow on YouTube.</p>
       </div>
       <p class="figure"><strong>127K</strong> subscribers on <a href="https://www.youtube.com/@aaroncuha">the channel</a>, December 2026</p>
@@ -72,7 +127,7 @@
   <!-- 4. DESIGN -->
   <section id="design">
     <div class="wrap">
-      <h2>Design</h2>
+      <h3 class="project">Design</h3>
       <p class="lead">Photo art, channel banners, thumbnails and website covers.</p>
       <div class="gallery" id="gallery"></div>
     </div>
@@ -84,7 +139,7 @@
       <div>
         <h2>About</h2>
         <p class="lead">I like designs that do what they’re meant to do. Make it clean, make it clear.</p>
-        <p>I take a project from storyboard and raw footage through to titles, 2D and 3D animation, thumbnails and social posts. I work in Premiere Pro, After Effects, Photoshop and Canva.</p>
+        <p>I’m Pawan Thapa, and PT Production is the name I make work under. I film, edit and animate, then plan and publish the posts that bring people to the work. I work in Premiere Pro, After Effects, Photoshop and Canva.</p>
       </div>
       <dl>
         <div><dt>Since 2021</dt><dd>got social<span>Video editor, graphic designer and social media manager</span></dd></div>
@@ -97,12 +152,13 @@
 
 <!-- 6. CONTACT -->
 <footer id="contact" class="wrap">
-  <h2>Have a project in mind?</h2>
+  <h2>Let’s work together</h2>
+  <p class="lead">I’m open to new projects with artists, brands, creators and teams. Tell me what you’re making and which parts you need help with.</p>
   <div class="mail">
     <a id="email" href="mailto:thapapawan015@gmail.com">thapapawan015@gmail.com</a>
     <button id="copy" type="button">Copy address</button>
   </div>
-  <p class="end"><span>Pawan Thapa, Kathmandu</span><a href="#">Back to top</a></p>
+  <p class="end"><span>PT Production by Pawan Thapa, Kathmandu</span><a href="#">Back to top</a></p>
 </footer>
 
 <!-- The large view that opens when a design is clicked -->
@@ -112,5 +168,7 @@
 </dialog>
 
 <script src="script.js"></script>
+<script src="three.min.js"></script>
+<script src="journey.js"></script>
 </body>
 </html>
