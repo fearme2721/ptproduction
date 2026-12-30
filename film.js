@@ -6,11 +6,11 @@
      t   the time in seconds
      a   the shape of the picture: width divided by height
    and gives back a shot: where the camera is, what it looks at, and how finished the picture looks. */
-import * as T from './three.js?v=8';
-import { makeStage, LOOKS } from './stage.js?v=8';
-import { makeWorld, shared, height, WATER } from './world.js?v=8';
-import { makeWeather } from './weather.js?v=8';
-import { makeMan, dress, poses, blend, STEP } from './man.js?v=8';
+import * as T from './three.js?v=9';
+import { makeStage, LOOKS } from './stage.js?v=9';
+import { makeWorld, shared, height, WATER } from './world.js?v=9';
+import { makeWeather } from './weather.js?v=9';
+import { makeMan, dress, poses, blend, STEP } from './man.js?v=9';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = (v, a = 0, b = 1) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }, V = (x, y, z) => new T.Vector3(x, y, z), lerp = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
@@ -116,7 +116,7 @@ function shoot(shot, rect, target) {
   if (on) { shared.uGrow.value = clamp((shot.grow ?? 1)); world.plant(here.z, shot.grow ?? 1, (x, z) => Math.hypot(x - camera.position.x, z - camera.position.z) < 2.6 || (shot.giant && (Math.hypot(x - world.giant.position.x, z - world.giant.position.z) < 3.4 || (Math.abs(x - 0.6) < 1.9 && z < here.z))), camera.position); }
   const wet = camera.position.y < WATER && shot.lake; dust.visible = on && !wet && shot.look.fog > 0 && !shot.rain; leaves.visible = on && !wet && !shot.rain; dust.position.set(0, 0, here.z); leaves.position.set(0, 0, here.z); bubbles.visible = !!wet; bubbles.position.set(here.x, here.y + man.hipY, here.z); drops.visible = shot.splash > 0 && shot.splash < 0.62; if (drops.visible) { drops.position.set(0, WATER, shared.uSplash.value.y); drops.material.uniforms.life.value = shot.splash * 1.9; }
   let look = shot.look, look2 = shot.look2, split = shot.split; if (shot.swap) { [look, look2] = [look, look2]; split = [1, split[1]]; }
-  stage.draw({ ...shot, look, look2, split, rect, target, center: V(here.x, shot.studio ? 1 : Math.max(0.5, here.y + 1), here.z + (on ? 2 : 0)), still: calm || !!target, onLook: k => { wire.root.visible = !!k.wire; man.meshes.forEach(m => { m.visible = !(k.wire || k.sketch) || !['hair', 'lashes'].includes(m.name) || !!k.sketch; }); if (k.wire) man.meshes.forEach(m => { if (m.name === 'hair') m.visible = false; }); studio.visible = !on && !k.sketch; } });
+  stage.draw({ ...shot, wide: w, look, look2, split, rect, target, center: V(here.x, shot.studio ? 1 : Math.max(0.5, here.y + 1), here.z + (on ? 2 : 0)), still: calm || !!target, onLook: k => { wire.root.visible = !!k.wire; man.meshes.forEach(m => { m.visible = !(k.wire || k.sketch) || !['hair', 'lashes'].includes(m.name) || !!k.sketch; }); if (k.wire) man.meshes.forEach(m => { if (m.name === 'hair') m.visible = false; }); studio.visible = !on && !k.sketch; } });
 }
 
 /* Words and lines drawn on top */
@@ -171,7 +171,7 @@ function reel(y) { const tops = stops.map(el => el.id in after ? after[el.id] : 
 async function build() {
   weather = makeWeather(small); const extra = { weather, level: () => world.level, mirror: on => { world.mirror(on); [dust, drops, leaves, bubbles].forEach(m => { if (on) m.userData.was = m.visible; m.visible = on ? false : m.userData.was; }); world.lake.userData.on = on ? world.lake.visible : world.lake.userData.on; world.lake.visible = on ? false : world.lake.userData.on; } };
   stage = makeStage(canvas, small, extra); const { scene } = stage; world = makeWorld(stage.gl, small); scene.add(world.world);
-  const file = await new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder).loadAsync(new URL('./models/man.glb?v=8', import.meta.url).href); dress(file.scene); man = makeMan(file.scene); scene.add(man.root);
+  const file = await new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder).loadAsync(new URL('./models/man.glb?v=9', import.meta.url).href); dress(file.scene); man = makeMan(file.scene); scene.add(man.root);
   const grey = new T.MeshStandardMaterial({ color: 0x8b9190, roughness: 0.85, side: T.DoubleSide }); for (let i = 0; i < (small ? 4 : 8); i++) { const m = makeMan(file.scene, grey); m.root.visible = false; if (small) m.meshes.forEach(q => { q.castShadow = false; }); scene.add(m.root); ghosts.push(m); }
   // the wire body shares his bones
   wire = { root: new T.Group() }; const line = new T.MeshBasicMaterial({ color: 0xffa04a, wireframe: true, transparent: true, opacity: 0.55 }); man.meshes.filter(m => !['hair', 'lashes'].includes(m.name)).forEach(m => { const q = new T.SkinnedMesh(m.geometry, line); q.bind(m.skeleton, m.bindMatrix); q.position.copy(m.position); q.quaternion.copy(m.quaternion); q.scale.copy(m.scale); q.morphTargetInfluences = m.morphTargetInfluences; q.morphTargetDictionary = m.morphTargetDictionary; q.frustumCulled = false; wire.root.add(q); }); man.body.add(wire.root); line.polygonOffset = true; line.polygonOffsetFactor = -1;
@@ -190,9 +190,9 @@ async function build() {
 
 page.classList.add('moving'); measure(); let y = scrollY, start = performance.now(), before = start, dirty = true, slow = 0, count = 0;
 const frame = now => {
-  const dt = Math.min(0.1, (now - before) / 1000); before = now; const goal = scrollY, old = y; y = calm || Math.abs(goal - y) > innerHeight * 3 ? goal : y + (goal - y) * (1 - Math.exp(-dt * 9)); if (Math.abs(goal - y) < 0.4) y = goal;
+  const raw = (now - before) / 1000, dt = Math.min(0.1, raw); before = now; const goal = scrollY, old = y; y = calm || Math.abs(goal - y) > innerHeight * 3 ? goal : y + (goal - y) * (1 - Math.exp(-dt * 9)); if (Math.abs(goal - y) < 0.4) y = goal;
   if (!document.hidden && (!calm || dirty || old !== y)) { show(y, calm ? 1.3 : (now - start) / 1000); dirty = false; }
-  if (ready && !calm && !document.hidden) { slow += dt; if (++count === 45) { const each = slow / count; if (each > 0.024 && world.level > 0) world.detail(world.level - 1); else if (each > 0.030 && quality > 0.5) { quality = Math.max(0.5, quality * (each > 0.05 ? 0.72 : 0.85)); measure(); } slow = count = 0; } } // a slower computer gets a slightly softer picture instead of a slow one
+  if (ready && !calm && !document.hidden && raw < 0.4) { slow += dt; if (++count === 45) { const each = slow / count; if (each > 0.024 && world.level > 0) world.detail(world.level - 1); else if (each > 0.030 && quality > 0.5) { quality = Math.max(0.5, quality * (each > 0.05 ? 0.72 : 0.85)); measure(); } slow = count = 0; } } // a slower computer gets a slightly softer picture instead of a slow one
   if (!window.filmStop) requestAnimationFrame(frame);
 };
 let wide = innerWidth; const again = () => { measure(); dirty = true; }; addEventListener('resize', () => { if (innerWidth !== wide || innerWidth > 900) { wide = innerWidth; again(); } }); document.fonts && document.fonts.ready.then(again); addEventListener('load', again); requestAnimationFrame(frame);

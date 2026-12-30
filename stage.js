@@ -4,8 +4,8 @@
      3. far things go soft, bright things glow
      4. the colors are graded like a film
    "look" decides how finished the picture is: sketch, wire, clay, color or final. Two looks can share one picture. */
-import * as T from './three.js?v=8';
-import { shared, WATER } from './world.js?v=8';
+import * as T from './three.js?v=9';
+import { shared, WATER } from './world.js?v=9';
 
 export const LOOKS = { sketch: { clay: 1, sun: 1.5, sky: 1.1, fog: 0, sketch: 1 }, wire: { clay: 1, sun: 1.6, sky: 0.8, fog: 0, wire: 1 }, clay: { clay: 1, sun: 2.4, sky: 0.95, fog: 0 }, color: { clay: 0, sun: 0.15, sky: 3.1, fog: 0, flat: 1 }, studio: { clay: 0, sun: 1, sky: 1.5, fog: 0 }, final: { clay: 0, sun: 1, sky: 1, fog: 1 } };
 const QUAD = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
@@ -91,7 +91,7 @@ export function makeStage(canvas, small, extra = {}) {
     }
     const L = lookU; L.src.value = main.texture; L.depth.value = main.depthTexture; L.air.value = soft.texture; L.glow.value = glow[0].texture; L.size.value.set(W, H); L.airSize.value.set(soft.width, soft.height); const pack = (v, k) => v.set(k.fog, k.sketch || 0, k.clay || k.flat ? 1 : 0, 0); pack(L.a.value, two ? A : only); pack(L.b.value, two ? B : only); L.split.value.set(two ? shot.split[0] : 0, two ? shot.split[1] : 2); L.focus.value = shot.focus || 8; L.blur.value = shot.blur || 0; L.expose.value = shot.expose || 1; L.tint.value.set(...(shot.tint || [1, 1, 1])); L.fade.value = shot.fade || 0; L.edge.value = shot.edge ?? 0.45;
     gl.setRenderTarget(shot.target || null); if (shot.target) { run(lookPass, shot.target); gl.setRenderTarget(null); return; }
-    run(lookPass, done); last.src.value = done.texture; last.px.value.set(1 / W, 1 / H); gl.setRenderTarget(null); gl.getSize(size2); gl.setClearColor(0x070b0d, 1); gl.setScissorTest(false); gl.setViewport(0, 0, size2.x, size2.y); gl.clear(); gl.setViewport(x, size2.y - y - h, w, h); quad.material = smoothPass; gl.autoClear = false; gl.render(flat, ortho); gl.autoClear = true; gl.setViewport(0, 0, size2.x, size2.y);
+    run(lookPass, done); last.src.value = done.texture; last.px.value.set(1 / W, 1 / H); gl.setRenderTarget(null); gl.getSize(size2); gl.setClearColor(0x070b0d, 1); gl.setScissorTest(false); gl.setViewport(0, 0, size2.x, size2.y); gl.clear(); const dot = size2.x / (shot.wide || size2.x); gl.setViewport(x * dot, size2.y - (y + h) * dot, w * dot, h * dot); quad.material = smoothPass; gl.autoClear = false; gl.render(flat, ortho); gl.autoClear = true; gl.setViewport(0, 0, size2.x, size2.y);
   }
   return { gl, scene, camera, sun, sky, size, draw, get quality() { return quality; }, get pixels() { return [W, H]; } };
 }
