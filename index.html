@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>PT Production: animated music videos, Kathmandu, Nepal</title>
-<meta name="description" content="PT Production turns songs into animated music videos, from the first sketch to the release. Directed and animated by Pawan Thapa in Kathmandu, Nepal.">
+<meta name="description" content="PT Production makes animated music videos. Scroll to watch one get made, from the first idea to the final film. By Pawan Thapa, Kathmandu, Nepal.">
 <link rel="icon" href="images/logo.svg" type="image/svg+xml">
 <!-- The picture and text people see when you share the link -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="PT Production: your song, animated">
-<meta property="og:description" content="Animated music videos from Kathmandu, Nepal, from the first sketch to the release.">
+<meta property="og:description" content="Scroll to watch an animated music video get made, from the first idea to the final film.">
 <meta property="og:url" content="https://fearme2721.github.io/ptproduction/">
 <meta property="og:image" content="https://fearme2721.github.io/ptproduction/images/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,82 +19,163 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <!-- When you change a css or js file, raise the number after v= so browsers fetch the new one -->
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
-<body>
+<body class="home">
 
-<!-- One long 3D journey. Scrolling flies through a record, an editing timeline, phones and a
-     growth chart, then stops at each project. The 3D is in journey.js and cinema.js.
-     Without 3D, visitors see a film frame and the same words and links as a simple page. -->
-<header id="top">
-  <div class="stage">
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <img class="frame" src="images/film-falling.jpg" alt="Frame from Der Ho Gayi: an animated figure sinks through blue water toward the dark.">
-    <nav aria-label="Main">
-      <a class="name" href="#top"><img src="images/logo.svg" alt="" width="30" height="30">PT Production</a>
-      <a href="#work">Projects</a>
-      <a class="more" href="work.html">All my work</a>
-      <a class="hire" href="#contact">Start a project</a>
-    </nav>
-    <main class="words">
-      <!-- data-from and data-to say when each text shows: 0 is the start, 1 is where the projects begin, 2.3 is the end.
-           data-at is where a link to that text lands. -->
-      <div class="low" data-from="-1" data-to="0.06"><h1>Your song, animated.</h1><p>PT Production makes animated music videos in Kathmandu, from the first sketch to the release.</p></div>
-      <!-- Each scene starts with what an artist is stuck on, then says how it gets solved -->
-      <div class="top" data-from="0.085" data-to="0.2"><p class="ask">“I have a song, but no video.”</p><p class="big">I build it layer by layer.</p></div>
-      <div class="top" data-from="0.2" data-to="0.275"><p class="ask">“We could never film that.”</p><p class="big">So I draw it.</p></div>
-      <div class="top" data-from="0.375" data-to="0.53"><p class="ask">“Will it fit the music?”</p><p class="big">Every cut follows the song.</p></div>
-      <div class="top" data-from="0.59" data-to="0.735"><p class="ask">“I release songs, and nobody stops.”</p><p class="big">I make them look twice.</p></div>
-      <div class="top" data-from="0.76" data-to="0.855"><p class="ask">“And after it’s out?”</p><p class="big">I’ve grown channels past 100K.</p><p class="small">More than one, with a YouTube Play Button to show for it.</p></div>
-      <!-- The projects, in the order of STOPS in journey.js -->
-      <div class="job left" id="work" data-at="1.1" data-from="1.035" data-to="1.160"><p class="kind">Animated music video</p><h2>Der Ho Gayi</h2><p>A song about seeing, too late, what you’ve lost. I directed it and animated all 3 minutes 52.</p><a class="watch" href="https://www.youtube.com/watch?v=I6zrKYk7mBQ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch the film</a></div>
-      <div class="job right" id="chill-vibes" data-at="1.25" data-from="1.185" data-to="1.310"><p class="kind">Music video, acting</p><h2>Chill Vibes</h2><p>Sujan Gurung’s music video needed its cast. I’m one of the actors.</p><a class="watch" href="https://www.youtube.com/watch?v=VWFCWsn2Y4o"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch the video</a></div>
-      <div class="job left" id="aaron-cuha" data-at="1.4" data-from="1.335" data-to="1.460"><p class="kind">YouTube channel</p><h2>Aaron Cuha</h2><p>A coach with 127K subscribers needs videos people click. I edit them and make the thumbnails.</p><a class="watch" href="https://www.youtube.com/@aaroncuha"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
-      <div class="job left" id="living-in-cabo" data-at="1.67" data-from="1.622" data-to="1.748"><p class="kind">YouTube channel</p><h2>Living in Cabo</h2><p>People want to look around a home long before they fly to Mexico. I manage the channel that opens the door.</p><a class="watch" href="https://www.youtube.com/@livingincabo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
-      <div class="job right" id="core-5" data-at="1.850" data-from="1.785" data-to="1.910"><p class="kind">Short films</p><h2>Core-5</h2><p>We were friends with stories to tell, so we made our own short films and comedy.</p><a class="watch" href="https://www.youtube.com/channel/UCilGcKY_vVOYIvkDMtr1h6A/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the films</a></div>
-      <div class="job left" id="creative-brothers" data-at="2.000" data-from="1.935" data-to="2.060"><p class="kind">Karaoke videos</p><h2>Creative Brothers</h2><p>A karaoke studio needed videos for its songs. I was their video editor and graphic designer.</p><a class="watch" href="https://www.youtube.com/@CreativeBrothers977"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
-      <div class="job right" id="designs" data-at="2.150" data-from="2.085" data-to="2.210"><p class="kind">Pictures</p><h2>Design</h2><p>When an idea needs one strong picture: photo art, banners, thumbnails and covers.</p><a class="watch" href="work.html#design">See the designs</a></div>
-      <div class="job left" id="contact" data-at="2.300" data-from="2.245" data-to="3"><h2>Your song is next.</h2>
-        <fieldset id="needs"><legend>Where are you now? Pick any.</legend>
-          <label><input type="checkbox" value="My song is finished."><span>My song is finished</span></label>
-          <label><input type="checkbox" value="I need an idea for the story."><span>I need a story</span></label>
-          <label><input type="checkbox" value="I have a release date."><span>I have a release date</span></label>
-          <label><input type="checkbox" value="I need thumbnails and posts too."><span>I need thumbnails and posts</span></label>
-          <label><input type="checkbox" value="It’s a different kind of video."><span>It’s another kind of video</span></label>
-        </fieldset>
-        <p><a class="watch" id="send" href="mailto:thapapawan015@gmail.com">Send me your song</a><a class="watch quiet" href="work.html">See all my work</a></p>
-        <p class="mail"><a id="email" href="mailto:thapapawan015@gmail.com">thapapawan015@gmail.com</a> <button id="copy" type="button">Copy address</button></p>
-      </div>
-    </main>
-    <!-- The names of the layers of the record, front first -->
-    <ul class="parts">
-      <li><span>Editing</span></li>
-      <li><span>Color</span></li>
-      <li><span>Drawing</span></li>
-      <li><span>Background</span></li>
-      <li><span>Storyboard</span></li>
-      <li><span>Your song</span></li>
-    </ul>
-    <p class="hint">Scroll to start</p>
-    <p class="clock" aria-hidden="true"><i></i><span>00:00:00</span></p>
-    <button class="hear" type="button" aria-pressed="false" hidden>Sound off</button>
-    <a class="skip" href="#work">Skip to the projects</a>
-    <div class="progress" aria-hidden="true"></div>
-    <div class="cut on" aria-hidden="true"></div>
-  </div>
+<!-- The whole page is one drawn film. There are no photos or videos.
+     draw.js holds the drawings, film.js moves them while you scroll, music.js plays the music.
+     Without JavaScript the words below still read as a simple page. -->
+<canvas id="film" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="name" href="#song"><svg width="30" height="30" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#ff4134"/><g fill="#140b0a"><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(0 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(30 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(60 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(90 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(120 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(150 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(180 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(210 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(240 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(270 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(300 50 50)"/><rect x="48.4" y="4.5" width="3.2" height="9.5" transform="rotate(330 50 50)"/></g><path d="M39 27.5v45L77 50z" fill="#fff3df"/></svg>PT Production</a>
+  <nav aria-label="Main">
+    <a class="more" href="#work">Projects</a>
+    <a class="more" href="#packages">Packages</a>
+    <a class="more" href="work.html">All my work</a>
+    <button id="sound" type="button" aria-pressed="false" hidden>Sound off</button>
+    <a class="hire" href="#contact">Start a project</a>
+  </nav>
 </header>
 
-<!-- Music videos play here, inside the site. script.js opens it for every link to a YouTube video. -->
-<dialog id="theatre" aria-label="Video">
-  <div id="theatre-screen"></div>
-  <div><a id="theatre-link" href="https://www.youtube.com/">Open on YouTube</a><button id="theatre-close" type="button">Close</button></div>
-</dialog>
+<main>
+  <!-- THE STEPS: change the words here. "long" is how many screens of scrolling a step takes. -->
+  <section class="step" id="song" data-scene="song" style="--long:1.8">
+    <div class="cap title">
+      <h1>Your song, animated.</h1>
+      <p>PT Production makes animated music videos. Scroll and watch one get made, from the first idea to the final film.</p>
+    </div>
+  </section>
+  <section class="step" id="idea" data-scene="board" style="--long:3.2">
+    <div class="cap">
+      <h2>It starts with a story</h2>
+      <p>The whole film is sketched first, shot by shot. A sketch is easy to change. A finished scene is not.</p>
+    </div>
+  </section>
+  <section class="step" id="drawing" data-scene="character" style="--long:3">
+    <div class="cap">
+      <h2>Then the character</h2>
+      <p>Bones, a rough body, one clean line. Then the shadow test: a good pose is clear even in solid black.</p>
+    </div>
+  </section>
+  <section class="step" id="movement" data-scene="movement" style="--long:3.2">
+    <div class="cap">
+      <h2>Drawings start to move</h2>
+      <p>Eight poses make one run. Add more drawings between them and he stops jumping and starts running.</p>
+    </div>
+  </section>
+  <section class="step" id="world" data-scene="world" style="--long:3">
+    <div class="cap">
+      <h2>A world with depth</h2>
+      <p>The forest is painted on separate sheets. Near trees pass fast, far trees pass slowly, and your eye sees real space.</p>
+    </div>
+  </section>
+  <section class="step" id="color" data-scene="color" style="--long:2">
+    <div class="cap">
+      <h2>Color sets the mood</h2>
+      <p>Cold greys, dark clothes. He stands out because nothing else in the forest is that dark.</p>
+    </div>
+  </section>
+  <section class="step" id="light" data-scene="light" style="--long:2.2">
+    <div class="cap">
+      <h2>Light makes it cinema</h2>
+      <p>Sun through fog, dust in the air, a bright edge on his shoulder. Same drawing, now it’s a shot.</p>
+    </div>
+  </section>
+  <section class="step" id="edit" data-scene="edit" style="--long:3.2">
+    <div class="cap">
+      <h2>Every cut lands on the beat</h2>
+      <p>Wide, close, closer, wide. The song decides when the picture changes.</p>
+    </div>
+  </section>
+  <section class="step" id="final" data-scene="film" style="--long:5.5">
+    <div class="cap">
+      <h2>The final film</h2>
+      <p>Everything you just saw, in one shot.</p>
+    </div>
+  </section>
 
-<script src="script.js?v=6"></script>
-<script src="three.min.js?v=6"></script>
-<script src="sound.js?v=6"></script>
-<script src="record.js?v=6"></script>
-<script src="cinema.js?v=6"></script>
-<script src="journey.js?v=6"></script>
+  <!-- PROJECTS, like the credits at the end of a film -->
+  <section id="work" class="after">
+    <h2>Credits</h2>
+    <ol>
+    <li class="credit"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M28 92C34 62 32 30 30 6"/><path pathLength="1" d="M46 92C42 64 44 34 46 6"/><path pathLength="1" d="M74 92c3-30 2-58 0-86"/><path pathLength="1" d="M88 92c-3-30-2-58 0-86"/><path pathLength="1" d="M4 92h92"/><path pathLength="1" class="hot" d="M58 62a4 4 0 1 0 .1 0"/><path pathLength="1" class="hot" d="M58 70l-3 10-8 6"/><path pathLength="1" class="hot" d="M55 80l7 4 1 8"/><path pathLength="1" class="hot" d="M57 73l7 4"/></svg>
+      <p class="role">Directed and animated</p>
+      <div><h3>Der Ho Gayi</h3><p>A rap song by Sujan Gurung ft. Karen Moktan about seeing, too late, what you have lost. Forest, rain and deep water, 3 min 52 sec.</p><a href="https://www.youtube.com/watch?v=I6zrKYk7mBQ">Watch the film</a></div>
+    </li>
+    <li class="credit"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M34 92V76C22 72 20 60 22 52l-6-4 7-12C24 16 40 6 56 8c18 2 28 16 26 34-1 14-10 20-10 30v20"/><path pathLength="1" d="M34 40h9"/><path pathLength="1" d="M22 62h8"/><path pathLength="1" class="hot" d="M4 6h16"/><path pathLength="1" class="hot" d="M4 6v16"/><path pathLength="1" class="hot" d="M96 6H80"/><path pathLength="1" class="hot" d="M96 6v16"/><path pathLength="1" class="hot" d="M4 96h16"/><path pathLength="1" class="hot" d="M4 96V80"/><path pathLength="1" class="hot" d="M96 96H80"/><path pathLength="1" class="hot" d="M96 96V80"/></svg>
+      <p class="role">Acted</p>
+      <div><h3>Chill Vibes</h3><p>I’m in front of the camera too, in this music video by Sujan Gurung ft. Amosh Achhami, directed by Nurbu Tamang.</p><a href="https://www.youtube.com/watch?v=VWFCWsn2Y4o">Watch the video</a></div>
+    </li>
+    <li class="credit"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M34 34a16 16 0 0 1 32 0v18a16 16 0 0 1-32 0z"/><path pathLength="1" d="M34 30h32"/><path pathLength="1" d="M34 42h32"/><path pathLength="1" d="M22 48v6a28 28 0 0 0 56 0v-6"/><path pathLength="1" d="M50 82v12"/><path pathLength="1" d="M34 94h32"/><path pathLength="1" class="hot" d="M10 40v20"/><path pathLength="1" class="hot" d="M90 40v20"/><path pathLength="1" class="hot" d="M2 46v8"/><path pathLength="1" class="hot" d="M98 46v8"/></svg>
+      <p class="role">Edited and designed</p>
+      <div><h3>Creative Brothers</h3><p>A karaoke studio for Nepali songs. I worked there as a video editor and graphic designer.</p><a href="https://www.youtube.com/@CreativeBrothers977">See the channel</a></div>
+    </li>
+    <li class="credit"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M22 94V8h50v86"/><path pathLength="1" d="M8 94h84"/><path pathLength="1" d="M22 8l32 12v80L22 94"/><path pathLength="1" d="M47 58v6"/><path pathLength="1" class="hot" d="M62 60a10 10 0 0 1 10-10"/><path pathLength="1" class="hot" d="M58 60h14"/><path pathLength="1" class="hot" d="M62 36l-4-6"/><path pathLength="1" class="hot" d="M72 40v-9"/><path pathLength="1" class="hot" d="M60 74h12"/><path pathLength="1" class="hot" d="M64 82h8"/></svg>
+      <p class="role">Channel manager</p>
+      <div><h3>Living in Cabo</h3><p>A channel that shows people homes in Los Cabos, Mexico before they visit. 30.9K subscribers.</p><a href="https://www.youtube.com/@livingincabo">See the channel</a></div>
+    </li>
+    <li class="credit"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M6 20h88v58H6z"/><path pathLength="1" d="M6 64h60"/><path pathLength="1" d="M20 90h60"/><path pathLength="1" class="hot" d="M42 34v22l18-11z"/><path pathLength="1" class="hot" d="M66 58l8 28 6-10 11-4z"/></svg>
+      <p class="role">Edited, made thumbnails</p>
+      <div><h3>Aaron Cuha</h3><p>A coach who teaches real estate agents to grow on YouTube. 127K subscribers.</p><a href="https://www.youtube.com/@aaroncuha">See the channel</a></div>
+    </li>
+    <li class="credit"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M8 40h84v52H8z"/><path pathLength="1" d="M8 40L5 26 86 6l3 14z"/><path pathLength="1" d="M24 21l8 13"/><path pathLength="1" d="M44 16l8 13"/><path pathLength="1" d="M64 11l8 13"/><path pathLength="1" class="hot" d="M44 54v24l20-12z"/></svg>
+      <p class="role">Directed, acted, edited</p>
+      <div><h3>Core-5</h3><p>My own channel with friends: short films, comedy, songs and dance covers.</p><a href="https://www.youtube.com/channel/UCilGcKY_vVOYIvkDMtr1h6A/">See the channel</a></div>
+    </li>
+    </ol>
+    <p class="also">I’ve also grown multiple YouTube channels to 100K subscribers. <a href="work.html">See all my work</a></p>
+  </section>
+
+  <!-- PACKAGES: change prices and words here -->
+  <section id="packages" class="after">
+    <h2>Animated video packages</h2>
+    <ul>
+    <li class="pack"><svg class="mark" viewBox="0 0 160 86" aria-hidden="true"><path pathLength="1" d="M6 78h148"/><path pathLength="1" class="hot" d="M80 34a6 6 0 1 0 .1 0"/><path pathLength="1" class="hot" d="M80 47l-5 14-13 7"/><path pathLength="1" class="hot" d="M75 61l11 6 2 11"/><path pathLength="1" class="hot" d="M79 50l12 6"/><path pathLength="1" class="hot" d="M78 50l-10 6"/></svg>
+      <h3>Simple</h3>
+      <p class="price"><small>NPR</small> 30,000</p>
+      <p>A clear idea, told simply.</p>
+      <a href="#contact" data-pick="30,000">Choose simple</a>
+    </li>
+    <li class="pack"><svg class="mark" viewBox="0 0 160 86" aria-hidden="true"><path pathLength="1" d="M6 78h148"/><path pathLength="1" class="hot" d="M80 34a6 6 0 1 0 .1 0"/><path pathLength="1" class="hot" d="M80 47l-5 14-13 7"/><path pathLength="1" class="hot" d="M75 61l11 6 2 11"/><path pathLength="1" class="hot" d="M79 50l12 6"/><path pathLength="1" class="hot" d="M78 50l-10 6"/><path pathLength="1" d="M28 78c4-24 3-46 1-70"/><path pathLength="1" d="M42 78c-3-24-2-46 0-70"/><path pathLength="1" d="M118 78c3-24 2-46 0-70"/><path pathLength="1" d="M134 78c-4-24-3-46-1-70"/></svg>
+      <h3>Detailed</h3>
+      <p class="price"><small>NPR</small> 40,000</p>
+      <p>More drawing and more movement.</p>
+      <a href="#contact" data-pick="40,000">Choose detailed</a>
+    </li>
+    <li class="pack"><svg class="mark" viewBox="0 0 160 86" aria-hidden="true"><path pathLength="1" d="M6 78h148"/><path pathLength="1" class="hot" d="M80 34a6 6 0 1 0 .1 0"/><path pathLength="1" class="hot" d="M80 47l-5 14-13 7"/><path pathLength="1" class="hot" d="M75 61l11 6 2 11"/><path pathLength="1" class="hot" d="M79 50l12 6"/><path pathLength="1" class="hot" d="M78 50l-10 6"/><path pathLength="1" d="M28 78c4-24 3-46 1-70"/><path pathLength="1" d="M42 78c-3-24-2-46 0-70"/><path pathLength="1" d="M118 78c3-24 2-46 0-70"/><path pathLength="1" d="M134 78c-4-24-3-46-1-70"/><path pathLength="1" class="sun" d="M96 8L60 78"/><path pathLength="1" class="sun" d="M104 8L92 78"/><path pathLength="1" class="sun" d="M112 8l12 70"/><path pathLength="1" class="sun" d="M54 8v70"/><path pathLength="1" class="sun" d="M66 8v60"/><path pathLength="1" class="sun" d="M8 60c14-6 24 6 38 0s26 6 40 0 28 6 42 0 18 2 24 0"/></svg>
+      <h3>Cinematic</h3>
+      <p class="price"><small>NPR</small> 50,000</p>
+      <p>The most film-like: depth, light and atmosphere.</p>
+      <a href="#contact" data-pick="50,000">Choose cinematic</a>
+    </li>
+    </ul>
+    <p class="also">What’s included depends on your song. We agree on it together before any work starts.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="after">
+    <h2>Your song is next</h2>
+    <fieldset id="needs"><legend>Where are you now? Pick any.</legend>
+      <label><input type="checkbox" value="My song is finished."><span>My song is finished</span></label>
+      <label><input type="checkbox" value="I need an idea for the story."><span>I need a story</span></label>
+      <label><input type="checkbox" value="I have a release date."><span>I have a release date</span></label>
+      <label><input type="checkbox" data-package="30,000" value="I’m interested in the Simple package, NPR 30,000."><span>Simple, NPR 30,000</span></label>
+      <label><input type="checkbox" data-package="40,000" value="I’m interested in the Detailed package, NPR 40,000."><span>Detailed, NPR 40,000</span></label>
+      <label><input type="checkbox" data-package="50,000" value="I’m interested in the Cinematic package, NPR 50,000."><span>Cinematic, NPR 50,000</span></label>
+      <label><input type="checkbox" value="It’s a different kind of video."><span>It’s another kind of video</span></label>
+    </fieldset>
+    <p><a class="button" id="send" href="mailto:thapapawan015@gmail.com">Send me your song</a></p>
+    <p class="mail"><a id="email" href="mailto:thapapawan015@gmail.com">thapapawan015@gmail.com</a> <button id="copy" type="button">Copy address</button></p>
+    <p class="end">PT Production by Pawan Thapa, Kathmandu, Nepal</p>
+  </section>
+</main>
+
+<nav class="reel" aria-label="Steps of the film"><ol><li><a href="#song">Song</a></li><li><a href="#idea">Idea</a></li><li><a href="#drawing">Drawing</a></li><li><a href="#movement">Movement</a></li><li><a href="#world">World</a></li><li><a href="#color">Color</a></li><li><a href="#light">Light</a></li><li><a href="#edit">Edit</a></li><li><a href="#final">Film</a></li><li><a href="#work">Projects</a></li><li><a href="#packages">Packages</a></li><li><a href="#contact">Contact</a></li></ol></nav>
+
+<script src="music.js?v=7"></script>
+<script src="draw.js?v=7"></script>
+<script src="film.js?v=7"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
