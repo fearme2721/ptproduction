@@ -33,8 +33,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .moving body::after { bottom: 0; background: linear-gradient(transparent, #04121b 48%); }
 
 /* THE FILM */
-#film { display: none; }
-.moving #film { display: block; position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; }
+#film, #ink { display: none; }
+.moving #film, .moving #ink { display: block; position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; }
+.moving #film { opacity: 0; transition: opacity 1.4s; }
+.ready #film { opacity: 1; }
 .cap { padding: 12vh var(--side) 0; }
 .cap p { max-width: 34em; margin-top: 14px; font-size: 20px; }
 .cap h1 { font-size: clamp(64px, 14vw, 200px); }
@@ -139,7 +141,9 @@ fieldset input:focus-visible + span { outline: 3px solid var(--gold); outline-of
   .credit { grid-template-columns: 1fr; }
   .credit .mark { width: 84px; margin-bottom: 14px; }
   .credit div { grid-column: 1; }
-  .moving .credit { padding: 9vh 0; }
+  /* on a phone the words get a dark card, so he can swim behind them */
+  .moving .credit { padding: 24px 22px 26px; margin-bottom: 26vh; background: rgba(4, 18, 27, .9); border-radius: 14px; text-shadow: none; }
+  .moving .also { padding: 20px 22px; background: rgba(4, 18, 27, .9); border-radius: 14px; }
   .steps, .skills { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .moving .cap, .moving .mark path { transition: none; } }
