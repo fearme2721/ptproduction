@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>PT Production: videos that get your work seen</title>
-<meta name="description" content="PT Production is the work of Pawan Thapa, a videographer, video editor, social media manager and digital marketer in Kathmandu, Nepal.">
+<title>PT Production: animated music videos, Kathmandu, Nepal</title>
+<meta name="description" content="PT Production turns songs into animated music videos, from the first sketch to the release. Directed and animated by Pawan Thapa in Kathmandu, Nepal.">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
 <!-- The picture and text people see when you share the link -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="PT Production: good work deserves to be seen">
-<meta property="og:description" content="Pawan Thapa makes videos and grows the channels they live on. Kathmandu, Nepal.">
+<meta property="og:title" content="PT Production: your song, animated">
+<meta property="og:description" content="Animated music videos from Kathmandu, Nepal, from the first sketch to the release.">
 <meta property="og:url" content="https://fearme2721.github.io/ptproduction/">
 <meta property="og:image" content="https://fearme2721.github.io/ptproduction/images/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,11 +19,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <!-- When you change a css or js file, raise the number after v= so browsers fetch the new one -->
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
-<!-- One long 3D journey. Scrolling flies through a camera, an editing timeline, phones and a
+<!-- One long 3D journey. Scrolling flies through a record, an editing timeline, phones and a
      growth chart, then stops at each project. The 3D is in journey.js and cinema.js.
      Without 3D, visitors see a film frame and the same words and links as a simple page. -->
 <header id="top">
@@ -30,7 +31,7 @@
     <canvas id="scene" aria-hidden="true"></canvas>
     <img class="frame" src="images/film-falling.jpg" alt="Frame from Der Ho Gayi: an animated figure sinks through blue water toward the dark.">
     <nav aria-label="Main">
-      <a class="name" href="#top">PT Production</a>
+      <a class="name" href="#top"><img src="images/logo.svg" alt="" width="30" height="30">PT Production</a>
       <a href="#work">Projects</a>
       <a class="more" href="work.html">All my work</a>
       <a class="hire" href="#contact">Start a project</a>
@@ -38,42 +39,41 @@
     <main class="words">
       <!-- data-from and data-to say when each text shows: 0 is the start, 1 is where the projects begin, 2.3 is the end.
            data-at is where a link to that text lands. -->
-      <div class="low" data-from="-1" data-to="0.06"><h1>Good work deserves to be seen.</h1><p>I’m Pawan Thapa. I make videos and grow the channels they live on.</p></div>
-      <!-- Each scene starts with what a client is stuck on, then says how it gets solved -->
-      <div class="top" data-from="0.085" data-to="0.2"><p class="ask">“I’d have to hire a whole team.”</p><p class="big">One person, every part.</p></div>
-      <div class="top" data-from="0.2" data-to="0.275"><p class="ask">“I have an idea, but no footage.”</p><p class="big">I plan it and film it.</p></div>
-      <div class="top" data-from="0.375" data-to="0.53"><p class="ask">“I have hours of footage and no video.”</p><p class="big">I cut it down to the good part.</p></div>
-      <div class="top" data-from="0.59" data-to="0.735"><p class="ask">“I post, but nobody stops.”</p><p class="big">I make them look twice.</p></div>
-      <div class="top" data-from="0.76" data-to="0.855"><p class="ask">“My channel isn’t growing.”</p><p class="big">I’ve grown channels past 100K.</p><p class="small">More than one, with a YouTube Play Button to show for it.</p></div>
+      <div class="low" data-from="-1" data-to="0.06"><h1>Your song, animated.</h1><p>PT Production makes animated music videos in Kathmandu, from the first sketch to the release.</p></div>
+      <!-- Each scene starts with what an artist is stuck on, then says how it gets solved -->
+      <div class="top" data-from="0.085" data-to="0.2"><p class="ask">“I have a song, but no video.”</p><p class="big">I build it layer by layer.</p></div>
+      <div class="top" data-from="0.2" data-to="0.275"><p class="ask">“We could never film that.”</p><p class="big">So I draw it.</p></div>
+      <div class="top" data-from="0.375" data-to="0.53"><p class="ask">“Will it fit the music?”</p><p class="big">Every cut follows the song.</p></div>
+      <div class="top" data-from="0.59" data-to="0.735"><p class="ask">“I release songs, and nobody stops.”</p><p class="big">I make them look twice.</p></div>
+      <div class="top" data-from="0.76" data-to="0.855"><p class="ask">“And after it’s out?”</p><p class="big">I’ve grown channels past 100K.</p><p class="small">More than one, with a YouTube Play Button to show for it.</p></div>
       <!-- The projects, in the order of STOPS in journey.js -->
-      <div class="job left" id="work" data-at="1.1" data-from="1.035" data-to="1.160"><h2>Der Ho Gayi</h2><p>A song about loss needed pictures. I directed and animated its music video.</p><a class="watch" href="https://www.youtube.com/watch?v=I6zrKYk7mBQ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch the film</a></div>
-      <div class="job right" id="chill-vibes" data-at="1.25" data-from="1.185" data-to="1.310"><h2>Chill Vibes</h2><p>Sujan Gurung’s music video needed its cast. I’m one of the actors.</p><a class="watch" href="https://www.youtube.com/watch?v=VWFCWsn2Y4o"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch the video</a></div>
-      <div class="job left" id="aaron-cuha" data-at="1.4" data-from="1.335" data-to="1.460"><h2>Aaron Cuha</h2><p>A coach with 127K subscribers needs videos people click. I edit them and make the thumbnails.</p><a class="watch" href="https://www.youtube.com/@aaroncuha"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
-      <div class="job left" id="living-in-cabo" data-at="1.67" data-from="1.622" data-to="1.748"><h2>Living in Cabo</h2><p>People want to look around a home long before they fly to Mexico. I manage the channel that opens the door.</p><a class="watch" href="https://www.youtube.com/@livingincabo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
-      <div class="job right" id="core-5" data-at="1.850" data-from="1.785" data-to="1.910"><h2>Core-5</h2><p>We were friends with stories to tell, so we made our own short films and comedy.</p><a class="watch" href="https://www.youtube.com/channel/UCilGcKY_vVOYIvkDMtr1h6A/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the films</a></div>
-      <div class="job left" id="creative-brothers" data-at="2.000" data-from="1.935" data-to="2.060"><h2>Creative Brothers</h2><p>A karaoke studio needed videos for its songs. I was their video editor and graphic designer.</p><a class="watch" href="https://www.youtube.com/@CreativeBrothers977"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
-      <div class="job right" id="designs" data-at="2.150" data-from="2.085" data-to="2.210"><h2>Design</h2><p>When an idea needs one strong picture: photo art, banners, thumbnails and covers.</p><a class="watch" href="work.html#design">See the designs</a></div>
-      <div class="job left" id="contact" data-at="2.300" data-from="2.245" data-to="3"><h2>Your project is next.</h2>
-        <fieldset id="needs"><legend>What are you stuck on? Pick any.</legend>
-          <label><input type="checkbox" value="I have an idea, but no footage."><span>I have no footage</span></label>
-          <label><input type="checkbox" value="I have footage, but no finished video."><span>I have footage, no video</span></label>
-          <label><input type="checkbox" value="I need thumbnails or designs."><span>I need designs</span></label>
-          <label><input type="checkbox" value="I post, but nobody stops to watch."><span>Nobody stops to watch</span></label>
-          <label><input type="checkbox" value="My channel isn’t growing."><span>My channel isn’t growing</span></label>
+      <div class="job left" id="work" data-at="1.1" data-from="1.035" data-to="1.160"><p class="kind">Animated music video</p><h2>Der Ho Gayi</h2><p>A song about seeing, too late, what you’ve lost. I directed it and animated all 3 minutes 52.</p><a class="watch" href="https://www.youtube.com/watch?v=I6zrKYk7mBQ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch the film</a></div>
+      <div class="job right" id="chill-vibes" data-at="1.25" data-from="1.185" data-to="1.310"><p class="kind">Music video, acting</p><h2>Chill Vibes</h2><p>Sujan Gurung’s music video needed its cast. I’m one of the actors.</p><a class="watch" href="https://www.youtube.com/watch?v=VWFCWsn2Y4o"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Watch the video</a></div>
+      <div class="job left" id="aaron-cuha" data-at="1.4" data-from="1.335" data-to="1.460"><p class="kind">YouTube channel</p><h2>Aaron Cuha</h2><p>A coach with 127K subscribers needs videos people click. I edit them and make the thumbnails.</p><a class="watch" href="https://www.youtube.com/@aaroncuha"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
+      <div class="job left" id="living-in-cabo" data-at="1.67" data-from="1.622" data-to="1.748"><p class="kind">YouTube channel</p><h2>Living in Cabo</h2><p>People want to look around a home long before they fly to Mexico. I manage the channel that opens the door.</p><a class="watch" href="https://www.youtube.com/@livingincabo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
+      <div class="job right" id="core-5" data-at="1.850" data-from="1.785" data-to="1.910"><p class="kind">Short films</p><h2>Core-5</h2><p>We were friends with stories to tell, so we made our own short films and comedy.</p><a class="watch" href="https://www.youtube.com/channel/UCilGcKY_vVOYIvkDMtr1h6A/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the films</a></div>
+      <div class="job left" id="creative-brothers" data-at="2.000" data-from="1.935" data-to="2.060"><p class="kind">Karaoke videos</p><h2>Creative Brothers</h2><p>A karaoke studio needed videos for its songs. I was their video editor and graphic designer.</p><a class="watch" href="https://www.youtube.com/@CreativeBrothers977"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>See the channel</a></div>
+      <div class="job right" id="designs" data-at="2.150" data-from="2.085" data-to="2.210"><p class="kind">Pictures</p><h2>Design</h2><p>When an idea needs one strong picture: photo art, banners, thumbnails and covers.</p><a class="watch" href="work.html#design">See the designs</a></div>
+      <div class="job left" id="contact" data-at="2.300" data-from="2.245" data-to="3"><h2>Your song is next.</h2>
+        <fieldset id="needs"><legend>Where are you now? Pick any.</legend>
+          <label><input type="checkbox" value="My song is finished."><span>My song is finished</span></label>
+          <label><input type="checkbox" value="I need an idea for the story."><span>I need a story</span></label>
+          <label><input type="checkbox" value="I have a release date."><span>I have a release date</span></label>
+          <label><input type="checkbox" value="I need thumbnails and posts too."><span>I need thumbnails and posts</span></label>
+          <label><input type="checkbox" value="It’s a different kind of video."><span>It’s another kind of video</span></label>
         </fieldset>
-        <p><a class="watch" id="send" href="mailto:thapapawan015@gmail.com">Email me about it</a><a class="watch quiet" href="work.html">See all my work</a></p>
+        <p><a class="watch" id="send" href="mailto:thapapawan015@gmail.com">Send me your song</a><a class="watch quiet" href="work.html">See all my work</a></p>
         <p class="mail"><a id="email" href="mailto:thapapawan015@gmail.com">thapapawan015@gmail.com</a> <button id="copy" type="button">Copy address</button></p>
       </div>
     </main>
-    <!-- The names on the parts of the lens, front of the lens first -->
+    <!-- The names of the layers of the record, front first -->
     <ul class="parts">
-      <li><span>Videography</span></li>
-      <li><span>Video editing</span></li>
-      <li><span>Animation</span></li>
-      <li><span>Graphic design</span></li>
-      <li><span>Social media</span></li>
-      <li><span>Digital marketing</span></li>
-      <li><span>Acting</span></li>
+      <li><span>Editing</span></li>
+      <li><span>Color</span></li>
+      <li><span>Drawing</span></li>
+      <li><span>Background</span></li>
+      <li><span>Storyboard</span></li>
+      <li><span>Your song</span></li>
     </ul>
     <p class="hint">Scroll to start</p>
     <p class="clock" aria-hidden="true"><i></i><span>00:00:00</span></p>
@@ -84,10 +84,17 @@
   </div>
 </header>
 
-<script src="script.js?v=5"></script>
-<script src="three.min.js?v=5"></script>
-<script src="sound.js?v=5"></script>
-<script src="cinema.js?v=5"></script>
-<script src="journey.js?v=5"></script>
+<!-- Music videos play here, inside the site. script.js opens it for every link to a YouTube video. -->
+<dialog id="theatre" aria-label="Video">
+  <div id="theatre-screen"></div>
+  <div><a id="theatre-link" href="https://www.youtube.com/">Open on YouTube</a><button id="theatre-close" type="button">Close</button></div>
+</dialog>
+
+<script src="script.js?v=6"></script>
+<script src="three.min.js?v=6"></script>
+<script src="sound.js?v=6"></script>
+<script src="record.js?v=6"></script>
+<script src="cinema.js?v=6"></script>
+<script src="journey.js?v=6"></script>
 </body>
 </html>

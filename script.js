@@ -76,9 +76,25 @@ if ($('viewer')) $('viewer').addEventListener('click', e => { if (e.target === $
 // The things a visitor ticks go into the email for them
 if ($('needs')) $('needs').addEventListener('change', () => {
   const picked = [...document.querySelectorAll('#needs input:checked')].map(i => `- ${i.value}`);
-  const body = picked.length ? `Hi Pawan,\n\nThis is where I’m stuck:\n${picked.join('\n')}\n\nMy project is about ` : 'Hi Pawan,\n\n';
-  $('send').href = `mailto:${$('email').textContent}?subject=${encodeURIComponent('A project for PT Production')}&body=${encodeURIComponent(body)}`;
+  const body = picked.length ? `Hi Pawan,\n\nThis is where I am now:\n${picked.join('\n')}\n\nMy song or project: ` : 'Hi Pawan,\n\n';
+  $('send').href = `mailto:${$('email').textContent}?subject=${encodeURIComponent('A song for PT Production')}&body=${encodeURIComponent(body)}`;
 });
+
+// Links to a YouTube video play it here. Links to a channel, and clicks that ask for a new tab, still go to YouTube.
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href*="youtube.com/watch?v="]');
+  if (!link || link.id === 'theatre-link' || e.ctrlKey || e.metaKey || e.shiftKey || !$('theatre')) return;
+  e.preventDefault();
+  if (window.sound?.on) document.querySelector('.hear').click();
+  $('theatre-link').href = link.href;
+  $('theatre-screen').replaceChildren(make('iframe', { src: `https://www.youtube-nocookie.com/embed/${new URL(link.href).searchParams.get('v')}?autoplay=1&rel=0`, title: 'YouTube video', allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', referrerPolicy: 'strict-origin-when-cross-origin' }));
+  $('theatre').showModal();
+});
+if ($('theatre')) {
+  $('theatre-close').addEventListener('click', () => $('theatre').close());
+  $('theatre').addEventListener('click', e => { if (e.target === $('theatre')) $('theatre').close(); });
+  $('theatre').addEventListener('close', () => $('theatre-screen').replaceChildren()); // stops the video
+}
 
 $('copy').addEventListener('click', async () => {
   const b = $('copy');
