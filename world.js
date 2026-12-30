@@ -1,6 +1,6 @@
 /* THE WORLD: ground, trees, grass, leaves and the lake. Everything is built from code when the page opens.
    The forest never ends: each spot of ground always gets the same tree, however far he runs. */
-import * as T from './three.js?v=9';
+import * as T from './three.js?v=10';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const hash = (x, y = 0) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };

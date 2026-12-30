@@ -6,11 +6,11 @@
      t   the time in seconds
      a   the shape of the picture: width divided by height
    and gives back a shot: where the camera is, what it looks at, and how finished the picture looks. */
-import * as T from './three.js?v=9';
-import { makeStage, LOOKS } from './stage.js?v=9';
-import { makeWorld, shared, height, WATER } from './world.js?v=9';
-import { makeWeather } from './weather.js?v=9';
-import { makeMan, dress, poses, blend, STEP } from './man.js?v=9';
+import * as T from './three.js?v=10';
+import { makeStage, LOOKS } from './stage.js?v=10';
+import { makeWorld, shared, height, WATER } from './world.js?v=10';
+import { makeWeather } from './weather.js?v=10';
+import { makeMan, dress, poses, blend, STEP } from './man.js?v=10';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = (v, a = 0, b = 1) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }, V = (x, y, z) => new T.Vector3(x, y, z), lerp = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
@@ -171,7 +171,7 @@ function reel(y) { const tops = stops.map(el => el.id in after ? after[el.id] : 
 async function build() {
   weather = makeWeather(small); const extra = { weather, level: () => world.level, mirror: on => { world.mirror(on); [dust, drops, leaves, bubbles].forEach(m => { if (on) m.userData.was = m.visible; m.visible = on ? false : m.userData.was; }); world.lake.userData.on = on ? world.lake.visible : world.lake.userData.on; world.lake.visible = on ? false : world.lake.userData.on; } };
   stage = makeStage(canvas, small, extra); const { scene } = stage; world = makeWorld(stage.gl, small); scene.add(world.world);
-  const file = await new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder).loadAsync(new URL('./models/man.glb?v=9', import.meta.url).href); dress(file.scene); man = makeMan(file.scene); scene.add(man.root);
+  const file = await new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder).loadAsync(new URL('./models/man.glb?v=10', import.meta.url).href); dress(file.scene); man = makeMan(file.scene); scene.add(man.root);
   const grey = new T.MeshStandardMaterial({ color: 0x8b9190, roughness: 0.85, side: T.DoubleSide }); for (let i = 0; i < (small ? 4 : 8); i++) { const m = makeMan(file.scene, grey); m.root.visible = false; if (small) m.meshes.forEach(q => { q.castShadow = false; }); scene.add(m.root); ghosts.push(m); }
   // the wire body shares his bones
   wire = { root: new T.Group() }; const line = new T.MeshBasicMaterial({ color: 0xffa04a, wireframe: true, transparent: true, opacity: 0.55 }); man.meshes.filter(m => !['hair', 'lashes'].includes(m.name)).forEach(m => { const q = new T.SkinnedMesh(m.geometry, line); q.bind(m.skeleton, m.bindMatrix); q.position.copy(m.position); q.quaternion.copy(m.quaternion); q.scale.copy(m.scale); q.morphTargetInfluences = m.morphTargetInfluences; q.morphTargetDictionary = m.morphTargetDictionary; q.frustumCulled = false; wire.root.add(q); }); man.body.add(wire.root); line.polygonOffset = true; line.polygonOffsetFactor = -1;
@@ -180,12 +180,13 @@ async function build() {
   drops = specks(900, [1, 1, 1], 'float an = r.x*6.283, out1 = .4+r.y*2.4, v = 2.2+r.z*5.2*(1.2-r.y*.6); float T1 = life*1.5; p = vec3(cos(an)*(out1*T1+.35), v*T1-5.2*T1*T1, sin(an)*(out1*T1+.35)); a = step(0.,p.y+.05);', 'gl_FragColor = vec4(vec3(.85,.95,.92)*a*smoothstep(1.,.3,d)*.8, 1.);', '22.');
   bubbles = specks(170, [1.1, 1, 1.4], 'float k = fract(t*(.10+r.x*.12)+r.y); p = vec3(position.x*(.4+k)+sin(t*2.+r.z*9.)*.05, .1+k*2.6, position.z*(.35+k)+cos(t*1.7+r.x*9.)*.05); a = (1.-k)*smoothstep(0.,.08,k);', 'float ring = smoothstep(1.,.85,d)*(.18+smoothstep(.55,.95,d)) + smoothstep(.28,.0,length(gl_PointCoord-vec2(.33,.3)))*1.4; gl_FragColor = vec4(vec3(.55,.85,.85)*ring*a*.55, 1.);', '20.');
   leaves = specks(small ? 26 : 60, [15, 1, 20], 'float k = fract(t*(.05+r.x*.04)+r.y); p.y = 5.5*(1.-k); p.x += sin(t*1.1+r.z*6.)*.5; p.z += cos(t*.9+r.x*6.)*.4; a = .4+.6*abs(cos(t*2.6+r.w*9.));', 'vec2 q = gl_PointCoord-.5; if(abs(q.y)>a*.42*(1.-q.x*q.x*4.)) discard; gl_FragColor = vec4(vec3(.050,.026,.010), 1.);', '34.', T.NormalBlending); scene.add(dust, drops, bubbles, leaves);
-  measure();
+  const T1 = performance.now(); if (stage.gl.compileAsync) await stage.gl.compileAsync(scene, stage.camera); // prepare every material without freezing the page
+  measure(); ready = true; page.classList.add('ready'); show(y, 1); const T2 = performance.now(); window.filmTimes = [Math.round(T1), Math.round(T2)];
   // the storyboard: six moments of the film, drawn with the pencil look
-  const cw = 720, ch = 360, paper = new T.WebGLRenderTarget(cw, ch, { depthBuffer: false }), a = cw / ch; stage.size(cw, ch, 1); const E = 500, lake = () => { lakeZ = E; };
+  const cw = 720, ch = 360, paper = new T.WebGLRenderTarget(cw, ch, { depthBuffer: false }), a = cw / ch; const E = 500, lake = () => { lakeZ = E; };
   const takes = [() => { const z = 60; put(poses.run(0.43), [0, height(0, z), z], 1.2); return { ...FOREST, ...track(z, 0, a) }; }, () => { const z = 60, y = height(0, z); put(poses.run(0.1), [0, y, z], 1.2); return { ...FOREST, ...see([-1.5, y + 1.6, z + 2.2], [0.1, y + 1.42, z + 0.1], 30) }; }, () => { const z = 60, y = height(0, z); put(poses.run(0.02), [0, y, z], 1.2); return { ...FOREST, ...see([-2.7, y + 0.4, z + 0.5], [0, y + 0.45, z + 0.15], 33) }; }, () => { lake(); return finale(0.48, 1, a, 0, 0, 0); }, () => { lake(); return finale(0.9, 1, a, 0, 0, 0); }, () => { lake(); return finale(1, 1, a, 0, 1, 0.6); }];
-  const px = new Uint8Array(cw * ch * 4); for (const take of takes) { shoot({ ...take(), look: LOOKS.sketch, look2: null, blur: 0, rain: 0, wet: 0 }, [0, 0, cw, ch], paper); stage.gl.readRenderTargetPixels(paper, 0, 0, cw, ch, px); const c = document.createElement('canvas'); c.width = cw; c.height = ch; const k = c.getContext('2d'), im = k.createImageData(cw, ch); for (let r = 0; r < ch; r++) im.data.set(px.subarray((ch - 1 - r) * cw * 4, (ch - r) * cw * 4), r * cw * 4); for (let q = 3; q < im.data.length; q += 4) im.data[q] = 255; k.putImageData(im, 0, 0); cards.push(c); await new Promise(r => setTimeout(r, 0)); }
-  lakeZ = null; paper.dispose(); measure(); ready = true; page.classList.add('ready');
+  const px = new Uint8Array(cw * ch * 4); for (const take of takes) { await new Promise(r => setTimeout(r, 60)); stage.size(cw, ch, 1); man.root.visible = true; ghosts.forEach(m => { m.root.visible = false; }); shoot({ ...take(), look: LOOKS.sketch, look2: null, blur: 0, rain: 0, wet: 0 }, [0, 0, cw, ch], paper); stage.gl.readRenderTargetPixels(paper, 0, 0, cw, ch, px); const c = document.createElement('canvas'); c.width = cw; c.height = ch; const k = c.getContext('2d'), im = k.createImageData(cw, ch); for (let r = 0; r < ch; r++) im.data.set(px.subarray((ch - 1 - r) * cw * 4, (ch - r) * cw * 4), r * cw * 4); for (let q = 3; q < im.data.length; q += 4) im.data[q] = 255; k.putImageData(im, 0, 0); cards.push(c); lakeZ = null; runBefore = null; measure(); }
+  paper.dispose(); window.filmTimes.push(Math.round(performance.now()));
 }
 
 page.classList.add('moving'); measure(); let y = scrollY, start = performance.now(), before = start, dirty = true, slow = 0, count = 0;
@@ -198,4 +199,4 @@ const frame = now => {
 let wide = innerWidth; const again = () => { measure(); dirty = true; }; addEventListener('resize', () => { if (innerWidth !== wide || innerWidth > 900) { wide = innerWidth; again(); } }); document.fonts && document.fonts.ready.then(again); addEventListener('load', again); requestAnimationFrame(frame);
 build().then(() => { dirty = true; }).catch(e => { console.error(e); page.classList.remove('moving'); page.classList.add('still'); window.filmStop = true; }); // no 3D here: show the words as a simple page
 window.filmShow = (id, p, t) => { const el = document.getElementById(id), a = el.getBoundingClientRect().top + scrollY; scrollTo({ top: a + el.offsetHeight * p, behavior: 'instant' }); y = scrollY; runBefore = t; show(y, t); return stage && stage.gl.info.render.triangles; };
-window.filmReady = () => ready;
+window.filmReady = () => ready && cards.length === 6; window.filmInfo = () => ({ quality, level: world.level, pixels: stage.pixels, triangles: stage.gl.info.render.triangles });

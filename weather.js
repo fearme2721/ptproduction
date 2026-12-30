@@ -1,7 +1,7 @@
 /* THE WEATHER: rain, splashes on the ground, and spray on his head and shoulders.
    Rain falls in a box of air that travels with the camera, so a few thousand drops look endless. */
-import * as T from './three.js?v=9';
-import { shared, GROUND, WATER } from './world.js?v=9';
+import * as T from './three.js?v=10';
+import { shared, GROUND, WATER } from './world.js?v=10';
 
 export function makeWeather(small) {
   const scene = new T.Scene(), uniforms = { ...shared, depth: { value: null }, size: { value: new T.Vector2(1, 1) }, uLight: { value: new T.Vector3() }, uSpray: { value: new T.Vector3() } };

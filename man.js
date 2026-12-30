@@ -5,8 +5,8 @@
      arm, elbow, out     [left, right]   arm + is forward, 180 is straight up, out is away from the body
      lean, twist, head, look             lean + is forward, head + is down, look is left and right
      face                { blink, wide, sad, open, smile } from 0 to 1 */
-import * as T from './three.js?v=9';
-import { finish, shared } from './world.js?v=9';
+import * as T from './three.js?v=10';
+import { finish, shared } from './world.js?v=10';
 
 const D = Math.PI / 180, V = (x, y, z) => new T.Vector3(x, y, z), X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
