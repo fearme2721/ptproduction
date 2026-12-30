@@ -4,8 +4,8 @@
      3. far things go soft, bright things glow
      4. the colors are graded like a film
    "look" decides how finished the picture is: sketch, wire, clay, color or final. Two looks can share one picture. */
-import * as T from './three.js?v=10';
-import { shared, WATER } from './world.js?v=10';
+import * as T from './three.js?v=11';
+import { shared, WATER } from './world.js?v=11';
 
 export const LOOKS = { sketch: { clay: 1, sun: 1.5, sky: 1.1, fog: 0, sketch: 1 }, wire: { clay: 1, sun: 1.6, sky: 0.8, fog: 0, wire: 1 }, clay: { clay: 1, sun: 2.4, sky: 0.95, fog: 0 }, color: { clay: 0, sun: 0.15, sky: 3.1, fog: 0, flat: 1 }, studio: { clay: 0, sun: 1, sky: 1.5, fog: 0 }, final: { clay: 0, sun: 1, sky: 1, fog: 1 } };
 const QUAD = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
@@ -18,7 +18,7 @@ export function makeStage(canvas, small, extra = {}) {
   const n = 32, cloud = new Uint8Array(n * n * n); let s = 7; for (let i = 0; i < cloud.length; i++) { s = (s * 16807) % 2147483647; cloud[i] = s / 2147483647 * 255; } const noise = new T.Data3DTexture(cloud, n, n, n); noise.format = T.RedFormat; noise.type = T.UnsignedByteType; noise.minFilter = noise.magFilter = T.LinearFilter; noise.wrapS = noise.wrapT = noise.wrapR = T.RepeatWrapping; noise.unpackAlignment = 1; noise.needsUpdate = true;
   const make = (w, h, more) => new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, depthBuffer: false, ...more });
   let main, air, soft, done, dark, dark2, veil, mirror, glow = [], W = 0, H = 0, quality = 1;
-  function size(w, h, q) { quality = q; W = Math.max(64, Math.round(w * q)); H = Math.max(64, Math.round(h * q)); [main, air, soft, done, dark, dark2, veil, mirror, ...glow].forEach(t => t && t.dispose()); main = make(W, H, { depthBuffer: true, samples: small ? 2 : 4, depthTexture: new T.DepthTexture(W, H, T.UnsignedIntType) }); done = new T.WebGLRenderTarget(W, H, { depthBuffer: false }); const k = small ? 0.4 : 0.5; dark = make(Math.round(W / 2), Math.round(H / 2)); dark2 = make(Math.round(W / 2), Math.round(H / 2)); veil = make(W, H); mirror = make(Math.round(W * (small ? 0.35 : 0.6)), Math.round(H * (small ? 0.35 : 0.6)), { depthBuffer: true, samples: small ? 0 : 4 }); air = make(Math.round(W * k), Math.round(H * k)); soft = make(Math.round(W * k), Math.round(H * k)); glow = [2, 4, 8, 16, 32].map(d => make(Math.ceil(W / d), Math.ceil(H / d))); }
+  function size(w, h, q) { quality = q; W = Math.max(64, Math.round(w * q)); H = Math.max(64, Math.round(h * q)); [main, air, soft, done, dark, dark2, veil, mirror, ...glow].forEach(t => t && t.dispose()); main = make(W, H, { depthBuffer: true, samples: small ? 2 : 4, depthTexture: new T.DepthTexture(W, H, T.UnsignedIntType) }); done = new T.WebGLRenderTarget(W, H, { depthBuffer: false }); const k = small ? 0.4 : 0.5; dark = make(Math.round(W / 2), Math.round(H / 2)); dark2 = make(Math.round(W / 2), Math.round(H / 2)); veil = make(W, H); mirror = make(Math.round(W * (small ? 0.35 : 0.42)), Math.round(H * (small ? 0.35 : 0.42)), { depthBuffer: true, samples: small ? 0 : 2 }); air = make(Math.round(W * k), Math.round(H * k)); soft = make(Math.round(W * k), Math.round(H * k)); glow = [2, 4, 8, 16, 32].map(d => make(Math.ceil(W / d), Math.ceil(H / d))); }
 
   const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), flat = new T.Scene(), ortho = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false; flat.add(quad);
   const pass = (uniforms, fragmentShader, more) => new T.ShaderMaterial({ uniforms, vertexShader: QUAD, fragmentShader, depthTest: false, depthWrite: false, ...more }), run = (m, target) => { quad.material = m; gl.setRenderTarget(target); gl.render(flat, ortho); };

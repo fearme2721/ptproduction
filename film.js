@@ -6,11 +6,11 @@
      t   the time in seconds
      a   the shape of the picture: width divided by height
    and gives back a shot: where the camera is, what it looks at, and how finished the picture looks. */
-import * as T from './three.js?v=10';
-import { makeStage, LOOKS } from './stage.js?v=10';
-import { makeWorld, shared, height, WATER } from './world.js?v=10';
-import { makeWeather } from './weather.js?v=10';
-import { makeMan, dress, poses, blend, STEP } from './man.js?v=10';
+import * as T from './three.js?v=11';
+import { makeStage, LOOKS } from './stage.js?v=11';
+import { makeWorld, shared, height, WATER } from './world.js?v=11';
+import { makeWeather } from './weather.js?v=11';
+import { makeMan, dress, poses, blend, STEP } from './man.js?v=11';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = (v, a = 0, b = 1) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }, V = (x, y, z) => new T.Vector3(x, y, z), lerp = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
@@ -147,7 +147,7 @@ function specks(count, spread, code, color, size, blending = T.AdditiveBlending)
 
 let w = 0, h = 0, marks = [], after = {}, last = '', ready = false, phone = false, quality = small ? 0.9 : 1;
 function measure() {
-  w = innerWidth; h = canvas.clientHeight || innerHeight; phone = w < 760; const px = Math.min(devicePixelRatio || 1, 2); over.width = Math.round(w * px); over.height = Math.round(h * px); if (stage) { const cap = Math.sqrt((small ? 0.75e6 : 1.5e6) / (w * h)); stage.gl.setSize(Math.round(w * Math.min(px, 1.5)), Math.round(h * Math.min(px, 1.5)), false); stage.size(w, h, Math.min(px, cap) * quality); [dust, drops, bubbles].forEach(m => { if (m) m.material.uniforms.scale.value = stage.pixels[1] / 700; }); }
+  w = innerWidth; h = canvas.clientHeight || innerHeight; phone = w < 760; const px = Math.min(devicePixelRatio || 1, 2); over.width = Math.round(w * px); over.height = Math.round(h * px); if (stage) { const cap = Math.sqrt((small ? 0.75e6 : 1.35e6) / (w * h)); stage.gl.setSize(Math.round(w * Math.min(px, 1.5)), Math.round(h * Math.min(px, 1.5)), false); stage.size(w, h, Math.min(px, cap) * quality); [dust, drops, bubbles].forEach(m => { if (m) m.material.uniforms.scale.value = stage.pixels[1] / 700; }); }
   const top = el => el.getBoundingClientRect().top + scrollY; marks = steps.map(s => [top(s), s.offsetHeight]); after = { work: top(document.getElementById('work')), packages: top(document.getElementById('packages')), contact: top(document.getElementById('contact')), end: page.scrollHeight - innerHeight };
 }
 function show(y, t) {
@@ -171,7 +171,7 @@ function reel(y) { const tops = stops.map(el => el.id in after ? after[el.id] : 
 async function build() {
   weather = makeWeather(small); const extra = { weather, level: () => world.level, mirror: on => { world.mirror(on); [dust, drops, leaves, bubbles].forEach(m => { if (on) m.userData.was = m.visible; m.visible = on ? false : m.userData.was; }); world.lake.userData.on = on ? world.lake.visible : world.lake.userData.on; world.lake.visible = on ? false : world.lake.userData.on; } };
   stage = makeStage(canvas, small, extra); const { scene } = stage; world = makeWorld(stage.gl, small); scene.add(world.world);
-  const file = await new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder).loadAsync(new URL('./models/man.glb?v=10', import.meta.url).href); dress(file.scene); man = makeMan(file.scene); scene.add(man.root);
+  const file = await new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder).loadAsync(new URL('./models/man.glb?v=11', import.meta.url).href); dress(file.scene); man = makeMan(file.scene); scene.add(man.root);
   const grey = new T.MeshStandardMaterial({ color: 0x8b9190, roughness: 0.85, side: T.DoubleSide }); for (let i = 0; i < (small ? 4 : 8); i++) { const m = makeMan(file.scene, grey); m.root.visible = false; if (small) m.meshes.forEach(q => { q.castShadow = false; }); scene.add(m.root); ghosts.push(m); }
   // the wire body shares his bones
   wire = { root: new T.Group() }; const line = new T.MeshBasicMaterial({ color: 0xffa04a, wireframe: true, transparent: true, opacity: 0.55 }); man.meshes.filter(m => !['hair', 'lashes'].includes(m.name)).forEach(m => { const q = new T.SkinnedMesh(m.geometry, line); q.bind(m.skeleton, m.bindMatrix); q.position.copy(m.position); q.quaternion.copy(m.quaternion); q.scale.copy(m.scale); q.morphTargetInfluences = m.morphTargetInfluences; q.morphTargetDictionary = m.morphTargetDictionary; q.frustumCulled = false; wire.root.add(q); }); man.body.add(wire.root); line.polygonOffset = true; line.polygonOffsetFactor = -1;
@@ -193,7 +193,7 @@ page.classList.add('moving'); measure(); let y = scrollY, start = performance.no
 const frame = now => {
   const raw = (now - before) / 1000, dt = Math.min(0.1, raw); before = now; const goal = scrollY, old = y; y = calm || Math.abs(goal - y) > innerHeight * 3 ? goal : y + (goal - y) * (1 - Math.exp(-dt * 9)); if (Math.abs(goal - y) < 0.4) y = goal;
   if (!document.hidden && (!calm || dirty || old !== y)) { show(y, calm ? 1.3 : (now - start) / 1000); dirty = false; }
-  if (ready && !calm && !document.hidden && raw < 0.4) { slow += dt; if (++count === 45) { const each = slow / count; if (each > 0.024 && world.level > 0) world.detail(world.level - 1); else if (each > 0.030 && quality > 0.5) { quality = Math.max(0.5, quality * (each > 0.05 ? 0.72 : 0.85)); measure(); } slow = count = 0; } } // a slower computer gets a slightly softer picture instead of a slow one
+  if (ready && !calm && !document.hidden && raw < 0.4) { slow += dt; if (++count === 45) { const each = slow / count; if (each > 0.027 && quality > 0.8) { quality = 0.8; measure(); } else if (each > 0.027 && world.level > 0) world.detail(world.level - 1); else if (each > 0.030 && quality > 0.5) { quality = Math.max(0.5, quality * (each > 0.05 ? 0.72 : 0.85)); measure(); }  slow = count = 0; } } // a slower computer gets a slightly softer picture instead of a slow one
   if (!window.filmStop) requestAnimationFrame(frame);
 };
 let wide = innerWidth; const again = () => { measure(); dirty = true; }; addEventListener('resize', () => { if (innerWidth !== wide || innerWidth > 900) { wide = innerWidth; again(); } }); document.fonts && document.fonts.ready.then(again); addEventListener('load', again); requestAnimationFrame(frame);
